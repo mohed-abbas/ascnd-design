@@ -26,9 +26,9 @@ const SPEED = 40; // px/sec — a calm, constant drift regardless of row width
  * wrap point. Speed is constant px/sec (duration scales with the advance), so
  * the drift looks the same no matter how wide the wordmarks render.
  *
- * Width is measured after `document.fonts.ready` (Aeonik → Outfit Bold
- * fallback would otherwise reflow the row and break the seam) and rebuilt on
- * resize. If the page isn't armed (no-JS) or the user prefers reduced motion we
+ * The logos carry explicit width/height (logos.tsx), so the row has its final
+ * width before the SVGs load; measuring after `document.fonts.ready` is kept as
+ * a cheap guard in case a text label is ever added. Rebuilt on resize. If the page isn't armed (no-JS) or the user prefers reduced motion we
  * bail and CSS leaves the single group centred under the edge-fade mask.
  */
 export default function LogosMarquee() {

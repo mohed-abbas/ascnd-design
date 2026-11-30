@@ -100,6 +100,7 @@ const nextConfig: NextConfig = {
       "clouds",
       "fonts",
       "footer",
+      "logos",
       "portfolio",
       "rocks",
       "shots",
