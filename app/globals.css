@@ -49,7 +49,7 @@ html[data-mode="night"] {
 /* ─── Fluid type scale (mobile responsive system) ──────────────────────────
    Source vars for the shared type tokens. The DESKTOP value is the exact design
    pixel size, so ≥768px renders byte-for-byte unchanged; a single mobile media
-   query (matching Tailwind's `md` boundary, width < 768px) swaps in the fluid
+   query (matching Tailwind's `md` boundary, width < 769px) swaps in the fluid
    clamp() values. Mapped into Tailwind text-* utilities in @theme inline below,
    so `text-display` etc. emit `font-size: var(--fs-…)` and respond to this
    override at runtime. Tracking is set in `em` at the call site (-0.03em headings
@@ -61,7 +61,7 @@ html[data-mode="night"] {
   --fs-body: 16px; /* body copy */
 }
 
-@media (width < 768px) {
+@media (width < 769px) {
   :root {
     --fs-display: clamp(28px, 7.5vw, 40px);
     --fs-hero: clamp(32px, 9vw, 48px);
@@ -116,7 +116,7 @@ html[data-mode="night"] {
   --lvh-lock: 1lvh;
 }
 
-@media (width < 768px) {
+@media (width < 769px) {
   :root {
     --gap-section: calc(var(--svh-lock) * 12);
   }
@@ -145,7 +145,7 @@ html[data-mode="night"] {
   );
 }
 
-@media (width < 768px) {
+@media (width < 769px) {
   .pill-field-mask {
     -webkit-mask-image:
       linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 16%, rgba(0, 0, 0, 1) 84%, rgba(0, 0, 0, 0) 100%),
@@ -175,9 +175,11 @@ html[data-mode="night"] {
    its 440×438 layout box; the negative margin-bottom collapses the leftover
    (unscaled) box height so the vertical stack packs tight. The 440-wide box
    overflows a narrow viewport but is clipped by the section's overflow-hidden —
-   no horizontal scroll. ≥768px this whole block is inert, so desktop (the
-   wrappers are plain shrink-0 flex items) renders byte-for-byte unchanged. */
-@media (width < 768px) {
+   no horizontal scroll. Since the S4 tablet pass the stack also serves
+   769–1099px (the `lap` breakpoint): there the 440px cards fit at full size
+   (--card-s resolves to 1). ≥1100px this block is inert and the row is
+   scaled as one unit by the design-frame fit below. */
+@media (width < 1100px) {
   [data-cards-row] {
     --card-s: 0.72;
     --card-s: min(1, tan(atan2(100vw - 48px, 440px)));
@@ -228,7 +230,7 @@ html[data-mode="night"] {
    call: the wheel sits lower; far tiles peek more and the wrap-fade still finishes
    while the tile is exiting the edge). Tune size via s → recompute the lift (± a few
    px of taste); big solo lift changes bring the wrap back on-screen. */
-@media (width < 768px) {
+@media (width < 769px) {
   [data-shots-wheel] {
     transform: translateY(-55px) scale(0.6);
     transform-origin: center;
@@ -236,6 +238,17 @@ html[data-mode="night"] {
 }
 
 @theme inline {
+  /* Breakpoints (Awwwards review S4, 2026-11-30):
+     • md = 769px, so 768 (iPad portrait) takes the phone layout. Every JS
+       gate already used (max-width: 768px); CSS now agrees with it.
+     • lap = 1100px: below it the wide design blocks (cards row, comparison
+       table, pricing cards) switch to their stacked layouts; at and above it
+       they scale to fit (see "Design-frame fit" below).
+     • dock = 1180px: below it the floating side nav collapses into the
+       bottom bar, so it never covers the giant tagline. */
+  --breakpoint-md: 48.0625rem;
+  --breakpoint-lap: 68.75rem;
+  --breakpoint-dock: 73.75rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   /* Fluid type tokens → text-display / text-hero / text-body-lg / text-body.
@@ -249,11 +262,12 @@ html[data-mode="night"] {
      type tokens: `inline` keeps the utility emitting var(--gap-section), so the
      mobile override above applies at runtime instead of being baked in. */
   --spacing-section: var(--gap-section);
-  /* Product Sans (proprietary) is the primary typeface, self-hosted via
-     next/font/local in layout.tsx (--font-product-sans). It's the default sans
-     for the whole site, so font-sans and the base body font both resolve to it.
-     --font-product is kept as an explicit alias for components that opt in. */
-  --font-product-stack: var(--font-product-sans), ui-sans-serif, system-ui,
+  /* Outfit (SIL OFL) is the primary typeface, self-hosted via next/font/google
+     in layout.tsx (--font-outfit). It replaced the unlicensed Product Sans; the
+     `--font-product` token name is kept so components using `font-product`
+     didn't have to change. It's the default sans for the whole site, so
+     font-sans and the base body font both resolve to it. */
+  --font-product-stack: var(--font-outfit), ui-sans-serif, system-ui,
     sans-serif;
   --font-sans: var(--font-product-stack);
   --font-product: var(--font-product-stack);
@@ -623,6 +637,40 @@ html[data-mode="night"] .rock-bake[data-bake-mode="night"] {
   );
 }
 
+/* Phrase pitch for the why-stay reel — REEL_STEP / REEL_STEP_MOBILE in
+   why-stay-data.ts (keep in step). */
+[data-whystay-stage] {
+  --reel-step: 118px;
+}
+@media (width < 769px) {
+  [data-whystay-stage] {
+    --reel-step: 150px;
+  }
+}
+
+/* Phones (Awwwards review S7): the stage renders at 0.4, where the neighbour
+   phrases' soft fade reached into the pill and read as text stacked behind the
+   framed phrase. Tighten the plateau to the pill band (32.5%→67.5% of the
+   window) and fade out just outside it, so only the framed phrase shows. */
+@media (width < 769px) {
+  [data-whystay-window] {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 27%,
+      #000 34%,
+      #000 66%,
+      transparent 73%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 27%,
+      #000 34%,
+      #000 66%,
+      transparent 73%
+    );
+  }
+}
+
 /* ── Welcome loading screen (intro-loader.tsx) ──────────────────────────────
    A pure DOM/CSS cover over the sky while the WebGL intro warms up. It carries
    no background of its own — the global <Background/> sky + grain show through —
@@ -705,5 +753,110 @@ html[data-mode="night"] .rock-bake[data-bake-mode="night"] {
 @media (prefers-reduced-motion: reduce) {
   [data-intro-loader] {
     display: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Keyboard focus — ONE ring for the whole site (Awwwards review C1).
+   Two-tone so it reads on every surface: a white outline with a dark navy
+   halo inside it (via box-shadow), so it holds 3:1 against the day sky, the
+   night sky and the white CTA buttons alike (WCAG 1.4.11 / 2.4.7).
+   :where() keeps specificity at 0 so a component can still opt into its own
+   ring; it's UNLAYERED on purpose so it beats the Tailwind utility layer's
+   inset button shadows while focus is visible. Mouse clicks never show it —
+   :focus-visible is keyboard (and programmatic) focus only.
+   ───────────────────────────────────────────────────────────────────────── */
+:where(a, button, [role="button"], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgb(9 30 58 / 0.85);
+}
+
+/* Skip link — first focusable element on every route (layout.tsx). Hidden
+   until keyboard focus lands on it, then pinned top-left over the page. */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #263138;
+  font-size: 16px;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease-out;
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* Skip targets take programmatic focus (tabindex=-1) — no ring for those. */
+#main:focus {
+  outline: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Outfit Light runs ~3.8% wider than Product Sans Light at the same tracking
+   (measured 2026-11-30 on the hero headline, 48px: Outfit 995px vs PS 959px
+   at -0.03em). Medium and Bold do NOT — they come out 0.7–2.4% narrower — so
+   only the Light text inside a -0.03em display heading is tightened, to the
+   value that matches the old width: -0.045em (-2.16px at 48px).
+   Applied to the light element itself, never the heading, so an Instrument
+   Serif accent inside the same heading keeps its -0.03em. Unlayered so it
+   beats the tracking utility.
+   ───────────────────────────────────────────────────────────────────────── */
+.font-light.tracking-\[-0\.03em\],
+.tracking-\[-0\.03em\] .font-light {
+  letter-spacing: -0.045em;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Design-frame fit (Awwwards review S4). The spatial blocks are laid out in
+   fixed design pixels against the 1512 frame (cards row 1360, comparison
+   table 1360, pricing cards 1146, testimonial group 1239). Between their
+   stacked breakpoint and their design width they overflowed the viewport.
+   Each now scales down as ONE unit to fit (viewport − 48px gutter), capped
+   at 1 so nothing grows past design.
+
+   [data-fit] carries --fit-w (design width) and, for blocks in normal flow,
+   --fit-h (design height): `scale` keeps the layout box, so a top-origin
+   negative margin collapses the leftover height. The ratio uses the same
+   tan(atan2(a, b)) ≡ a/b trick as the card stack (scale() needs a unitless
+   number); the plain `1` before it is the fallback for engines without it.
+   The individual `scale` property composes with any `transform` already on
+   the element (the cards row's centring translate) and leaves GSAP's
+   transforms on descendants alone.
+     data-fit="center"  absolutely-centred blocks — scale about the centre.
+     data-fit="top"     in-flow blocks — scale from the top, collapse height.
+   ───────────────────────────────────────────────────────────────────────── */
+@media (width >= 1100px) {
+  [data-fit] {
+    --fit: 1;
+    --fit: min(1, tan(atan2(100vw - 48px, var(--fit-w))));
+    scale: var(--fit);
+  }
+}
+[data-fit="top"] {
+  transform-origin: top center;
+  margin-bottom: calc(var(--fit-h) * (var(--fit, 1) - 1));
+}
+
+/* Testimonials fit. The 1239×595 rock group has no stacked tablet layout (its
+   rocks are a 3D canvas from 769px up), so it scales to fit from the phone
+   breakpoint upward, about its centre, collapsing the leftover height on both
+   sides. The quote is a sibling (testimonials.tsx) so it is NOT scaled — only
+   its offset from the group's middle follows the group. */
+@media (width >= 769px) {
+  [data-testimonials] {
+    --tm-fit: 1;
+    --tm-fit: min(1, tan(atan2(100vw - 48px, 1239.771px)));
+  }
+  [data-testimonials-group] {
+    scale: var(--tm-fit);
+    margin-block: calc(595.775px * (var(--tm-fit) - 1) / 2);
+  }
+  [data-testimonials-figure] {
+    margin-top: calc(-53.8875px * var(--tm-fit));
   }
 }

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center text-white">
+    <main id="main" tabIndex={-1} className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center text-white">
       <Wordmark className="text-[28px]" />
 
       <p className="mt-14 font-mono text-[14px] uppercase tracking-[0.2em] text-white/70">
@@ -34,7 +34,7 @@ export default function NotFound() {
       </h1>
 
       <p className="mt-5 max-w-[46ch] font-product text-[clamp(1rem,2.2vw,1.125rem)] leading-relaxed text-white/75">
-        The link you followed doesn&rsquo;t point anywhere on the site. Nothing
+        the link you followed doesn&rsquo;t point anywhere on the site. nothing
         broke — the address just isn&rsquo;t one of ours.
       </p>
 

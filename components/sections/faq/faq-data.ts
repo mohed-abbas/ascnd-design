@@ -12,6 +12,16 @@ export type Faq = {
   readonly answer: string;
 };
 
+/**
+ * The ONE answer to "what don't you do?", shared by the homepage and /pricing
+ * FAQs so the two can't drift apart again (they used to contradict each other
+ * and the pill cloud). Pitch decks are in scope as digital files; print,
+ * packaging and merch are not. Keep it in step with the pills, the request
+ * board and plan-compare's "what we don't do" rows.
+ */
+const WHAT_WE_DONT_DO =
+  "no print, packaging or merch, no throwaway spec work. we design and build digital. brand, web, product and pitch decks, end to end.";
+
 export const FAQS: readonly Faq[] = [
   {
     question: "how fast is fast?",
@@ -41,7 +51,7 @@ export const FAQS: readonly Faq[] = [
   {
     question: "what don't you do?",
     answer:
-      "no pitch decks, no print, no throwaway spec work. we design and build digital products. brand, web, and product, end to end.",
+      WHAT_WE_DONT_DO,
   },
 ];
 
@@ -91,6 +101,6 @@ export const PRICING_FAQS: readonly Faq[] = [
   {
     question: "what don't you do?",
     answer:
-      "no back-end or infra, no throwaway spec work, no rotating cast. we design and build front-end product. brand, web, and interface, end to end.",
+      WHAT_WE_DONT_DO,
   },
 ];

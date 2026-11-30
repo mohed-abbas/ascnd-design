@@ -57,7 +57,7 @@ export type CloudCanvasMode = "globe" | "halo" | "ascent" | "cumulus";
 export interface CloudCoreLabel {
   /**
    * The line, in runs — one per font. Rendered left-to-right on a single
-   * baseline and centred as a whole, which is how the mixed Product Sans /
+   * baseline and centred as a whole, which is how the mixed Outfit /
    * Instrument Serif display heading is set everywhere else on the site.
    */
   runs: {

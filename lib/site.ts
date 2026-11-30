@@ -24,7 +24,7 @@ export const SITE_TAGLINE =
   "your design and front-end team without the hiring";
 
 export const SITE_DESCRIPTION =
-  "Subscribe and request unlimited brand, web, and product design. Delivered in days, shipped as real code.";
+  "subscribe and request unlimited brand, web, and product design. delivered in days, shipped as real code.";
 
 /**
  * Every indexable route, in nav order. The sitemap maps over this; adding a

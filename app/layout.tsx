@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Geist_Mono, Instrument_Serif } from "next/font/google";
-import localFont from "next/font/local";
+import { Geist_Mono, Instrument_Serif, Outfit } from "next/font/google";
+import { preload } from "react-dom";
 import "./globals.css";
 import Background from "@/components/background/background";
 import CloudLayer from "@/components/background/cloud-layer";
@@ -30,17 +30,15 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-// Product Sans (proprietary) — self-hosted from app/fonts/. Exposes
-// --font-product-sans, consumed by --font-product in globals.css.
-const productSans = localFont({
-  variable: "--font-product-sans",
+// Outfit (SIL Open Font License) — the brand sans, replacing the unlicensed
+// Product Sans (Awwwards review B4). A variable font, so the 300/400/500/700
+// the site uses all come from one file; next/font self-hosts it at build time.
+// Exposes --font-outfit, consumed by --font-product in globals.css (the token
+// name is kept so the ~30 components using `font-product` don't change).
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
   display: "swap",
-  src: [
-    { path: "./fonts/ProductSans-Light.woff2", weight: "300", style: "normal" },
-    { path: "./fonts/ProductSans-Regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/ProductSans-Medium.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/ProductSans-Bold.woff2", weight: "700", style: "normal" },
-  ],
 });
 
 /**
@@ -106,17 +104,43 @@ export const viewport: Viewport = {
   themeColor: PALETTES[DEFAULT_MODE].sky.bottom,
 };
 
+/** Desktop with motion allowed — the only place the WebGL intro and the
+ *  volumetric clouds mount (intro-state.ts SMALL_SCREEN/REDUCE_MOTION,
+ *  cloud-layer.tsx). Keep in step with both. */
+const DESKTOP_MOTION_OK =
+  "(min-width: 769px) and (prefers-reduced-motion: no-preference)";
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Resource hints via ReactDOM.preload() rather than hand-written <link> tags.
+  // A <link rel="preload"> rendered in the body is hoisted by React 19 AND
+  // emitted again with the metadata block, so each of these went out twice
+  // (Awwwards review P1). preload() registers the hint once, deduped by href,
+  // and still lands in the SSR <head> where the preload scanner sees it. The
+  // `media` gates are unchanged — the reasoning for each is in the comments
+  // where the tags used to be, in the body below.
+  preload("/fonts/outfit-medium.typeface.json", {
+    as: "fetch",
+    crossOrigin: "anonymous",
+    media: DESKTOP_MOTION_OK,
+  });
+  if (FLAGS.clouds) {
+    preload("/textures/cloud-puff.png", {
+      as: "image",
+      crossOrigin: "anonymous",
+      media: DESKTOP_MOTION_OK,
+    });
+  }
+
   return (
     <html
       lang="en"
       data-rock-treatment={DEFAULT_ROCK_TREATMENT}
       suppressHydrationWarning
-      className={`${geistMono.variable} ${productSans.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${geistMono.variable} ${outfit.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         {/* Warm the WebGL intro's Text3D font during HTML parse so it isn't a
@@ -143,13 +167,7 @@ export default function RootLayout({
             query in lockstep with intro-state.ts's SMALL_SCREEN/REDUCE_MOTION.
             (Its hasWebGL() gate has no media-query equivalent; a desktop with
             WebGL disabled still fetches this, as it did before.) */}
-        <link
-          rel="preload"
-          href="/fonts/product-sans-medium.typeface.json"
-          as="fetch"
-          crossOrigin="anonymous"
-          media="(min-width: 769px) and (prefers-reduced-motion: no-preference)"
-        />
+        {/* (Emitted by the preload() call at the top of RootLayout — see there.) */}
         {/* The bare cliff cut-outs are NOT hand-preloaded here anymore: the DOM
             <Rock> (rock.tsx) is `priority`, so next/image already emits an
             identical image preload in the SSR <head> (which also warms the cache
@@ -168,15 +186,7 @@ export default function RootLayout({
             phone the volumetric canvas never mounts, so this sprite had no
             consumer and was downloaded for nothing. Keep the query in step with
             cloud-layer.tsx. */}
-        {FLAGS.clouds && (
-          <link
-            rel="preload"
-            href="/textures/cloud-puff.png"
-            as="image"
-            crossOrigin="anonymous"
-            media="(min-width: 769px) and (prefers-reduced-motion: no-preference)"
-          />
-        )}
+        {/* (Emitted by the preload() call at the top of RootLayout — see there.) */}
         {/* Always open at the hero on a reload. Two separate browser behaviours
             can drop a homepage load below the fold, and both must be neutralised
             here — synchronously during HTML parse, before hydration, before
@@ -294,6 +304,11 @@ export default function RootLayout({
             <BookCallButton>, at idle and only on routes that have one. Renders
             nothing. */}
         <CalProvider />
+        {/* Skip link — the first thing a keyboard user tabs to on every route.
+            Every route marks where its content starts with id="main". */}
+        <a href="#main" className="skip-link">
+          skip to content
+        </a>
         <LenisProvider>
           {/* Two independent fixed layers at the root: the sky backdrop
               (-z-20) and the volumetric clouds (-z-10), with page content

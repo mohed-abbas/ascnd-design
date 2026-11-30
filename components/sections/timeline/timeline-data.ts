@@ -7,7 +7,7 @@
  */
 
 export const HEADING = {
-  // Rendered split: Product Sans Light lead + Instrument Serif accent on "plotted".
+  // Rendered split: Outfit Light lead + Instrument Serif accent on "plotted".
   lead: "your first month, ",
   accent: "plotted",
   sub: "what actually happens after you subscribe",

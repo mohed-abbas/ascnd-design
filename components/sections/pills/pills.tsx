@@ -31,7 +31,7 @@ import { PILLS } from "./pills-data";
  * Font mapping (matches tagline.tsx): the design sets the middle line in Product
  * Sans BLACK, but only Light/Regular/Medium/Bold are self-hosted (app/fonts), so
  * it uses Bold (700) — the heaviest available. "everything" is Instrument Serif
- * (font-instrument), "there" is Product Sans Light (font-light).
+ * (font-instrument), "there" is Outfit Light (font-light).
  *
  * Static layout only — the scroll/hover animation is deferred to a future
  * pills-reveal.tsx driver, same split as the other sections.
@@ -77,9 +77,7 @@ export default function Pills() {
               }
             >
               <span
-                className={`whitespace-nowrap text-[20px] leading-[1.1] tracking-[-0.6px] text-white ${
-                  p.lower ? "lowercase" : ""
-                }`}
+                className="whitespace-nowrap text-[20px] leading-[1.1] tracking-[-0.6px] text-white"
               >
                 {p.label}
               </span>

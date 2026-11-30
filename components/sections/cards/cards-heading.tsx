@@ -16,7 +16,7 @@ const REDUCE_MOTION = "(prefers-reduced-motion: reduce)";
 
 /**
  * Cards section heading (Figma 302:1446) — "ground to launch in days" with the
- * Instrument Serif "launch" accent, Product Sans Light. It blur-reveals word by
+ * Instrument Serif "launch" accent, Outfit Light. It blur-reveals word by
  * word (SplitText words: each word rises a touch, fades in, and clears from a
  * soft blur to crisp) when the section scrolls into view.
  *
@@ -64,7 +64,7 @@ export default function CardsHeading() {
     };
 
     // Defer until fonts are ready so SplitText measures the real glyph metrics
-    // (Product Sans + Instrument Serif) — otherwise the masks mis-clip on swap.
+    // (Outfit + Instrument Serif) — otherwise the masks mis-clip on swap.
     if (!document.fonts || document.fonts.status === "loaded") build();
     else document.fonts.ready.then(build);
 
@@ -79,7 +79,7 @@ export default function CardsHeading() {
   return (
     <h2
       ref={ref}
-      className="absolute left-1/2 top-[calc(50%_-_303px)] w-max -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center font-product text-display font-light leading-[1.1] tracking-[-0.03em] text-white max-md:static max-md:left-auto max-md:top-auto max-md:w-full max-md:translate-x-0 max-md:translate-y-0 max-md:whitespace-normal max-md:px-6"
+      className="absolute left-1/2 top-[calc(50%_-_303px)] w-max -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center font-product text-display font-light leading-[1.1] tracking-[-0.03em] text-white max-lap:static max-lap:left-auto max-lap:top-auto max-lap:w-full max-lap:translate-x-0 max-lap:translate-y-0 max-lap:whitespace-normal max-lap:px-6"
     >
       {"ground to "}
       <span className="font-instrument">launch</span>

@@ -494,6 +494,12 @@ export class CloudCanvasEngine {
   /** Total |dx|+|dy| travelled since pointerDown — the tap/drag discriminator. */
   private pointerTravel = 0;
   private hoveredIndex = -1;
+  /** prefers-reduced-motion: no self-driven motion (no auto-spin, no climb or
+   *  bob). Drag and fling still work — the visitor moving it is their choice.
+   *  Read once at construction; the OS setting applies on the next mount. */
+  private readonly reduceMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   private focusedIndex = -1;
 
   private disposed = false;
@@ -857,7 +863,7 @@ export class CloudCanvasEngine {
     // bob. Dragging still works — an explicit gesture outranks the park.
     const parked = this.focusedIndex >= 0;
 
-    if (!parked) {
+    if (!parked && !this.reduceMotion) {
       this.modeTime += dt;
       if (mode === "ascent") {
         this.risePhase += dt * (0.02 + this.config.autoSpeed * 0.14);
@@ -877,7 +883,9 @@ export class CloudCanvasEngine {
         this.velYaw *= brake;
         this.velPitch *= brake;
       } else {
-        this.velYaw += this.config.autoSpeed * 0.00022 * autoFactor;
+        if (!this.reduceMotion) {
+          this.velYaw += this.config.autoSpeed * 0.00022 * autoFactor;
+        }
         this.velYaw += this.releaseYaw;
         this.velPitch += this.releasePitch;
         this.releaseYaw *= 0.965;

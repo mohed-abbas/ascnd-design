@@ -68,7 +68,7 @@ export function LegalPage({
       <Navbar />
 
       {/* Top-center brand mark, matching /pricing's placement (glyph top 40px,
-          ~38px Product Sans). ABSOLUTE, so it takes no space in flow — which is
+          ~38px Outfit). ABSOLUTE, so it takes no space in flow — which is
           what the section's top padding below has to account for. No
           `data-wordmark-slot`: the WebGL welcome intro only ever docks on the
           homepage hero. */}
@@ -86,6 +86,8 @@ export function LegalPage({
           cloud-specs.ts / static-cloud-specs.ts rests its body cloud against this
           column's scroll crossing, so the three documents can be any length. */}
       <section
+        id="main"
+        tabIndex={-1}
         data-legal-prose
         className="relative w-full pb-section pt-[calc(var(--gap-section)+80px)]"
       >

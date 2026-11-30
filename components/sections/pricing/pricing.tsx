@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import AnchorLink from "@/components/ui/anchor-link";
 import BookCallButton from "@/components/ui/book-call-button";
 import BookCallLink from "@/components/ui/book-call-link";
@@ -32,8 +32,10 @@ const DETAILS_CTA = "see exactly what you're paying for";
  * (docs/backdrop-filter-sweep.md). CTAs reuse the shared <Button> (solid =
  * white gradient + rainbow hover aura; clear = liquid glass).
  *
- * THIS SECTION RENDERS ON BOTH ROUTES, so the fixed-sprint plan's "book a 15-min
- * intro call" CTA can't hard-code one behaviour — hence `bookingHref`:
+ * BOTH plan CTAs book an intro call (nobody subscribes at $5,995/mo without
+ * talking first; a Stripe Payment Link joins later as a secondary route). THIS
+ * SECTION RENDERS ON BOTH ROUTES, so those CTAs can't hard-code one behaviour —
+ * hence `bookingHref`:
  *   • omitted (the homepage) — the CTA opens the Cal.com booking MODAL, because
  *     the homepage has no calendar of its own to send anyone to.
  *   • "#book" (/pricing) — it glides to that page's inline calendar
@@ -70,7 +72,7 @@ export default function Pricing({
       // Mobile keeps its full-height layout; the token drops to 12dvh there.
       className="relative flex max-md:min-h-[calc(var(--svh-lock)*100)] w-full items-center justify-center overflow-hidden py-section"
     >
-      <div className="flex w-[1146px] flex-col items-center gap-[20px] max-md:w-full max-md:px-6">
+      <div className="flex w-[1146px] shrink-0 flex-col items-center gap-[20px] max-lap:w-full max-md:px-6">
         {/* ── Header ─────────────────────────────────────────────────────── */}
         <div className="flex w-[628px] flex-col items-center gap-[25px] text-center text-white max-md:w-full">
           <h2
@@ -99,7 +101,12 @@ export default function Pricing({
             into the footer line sitting 20px below it. Mobile stacks (h-auto),
             so neither number applies there. */}
         <div
-          className={`relative w-full max-md:h-auto max-md:flex max-md:flex-col max-md:items-center ${
+          // ≥1100px the 1146px canvas scales to fit (globals.css "Design-frame
+          // fit"); below 1100px (`lap`) the cards stack at their real 555px
+          // width (phones: full width, max-md:w-full on the card).
+          data-fit="top"
+          style={{ "--fit-w": "1146px", "--fit-h": detailsHref ? "801.35px" : "772.535px" } as CSSProperties}
+          className={`relative w-full max-lap:h-auto max-lap:flex max-lap:flex-col max-lap:items-center ${
             detailsHref ? "h-[801.35px]" : "h-[772.535px]"
           }`}
         >
@@ -107,10 +114,11 @@ export default function Pricing({
           <PlanCard
             data-pricing-card
             plan={SUBSCRIPTION}
-            cta="start your subscription"
+            cta="start with an intro call"
             ctaVariant="solid"
+            ctaHref={bookingHref}
             detailsHref={detailsHref}
-            className="left-0 top-[79px] max-md:mb-[40px]"
+            className="left-0 top-[79px] max-lap:mb-[40px]"
             price={
               <p className="min-w-full">
                 <span className="text-[61px] leading-[normal] tracking-[-3.05px] max-md:text-[52px]">
@@ -127,7 +135,7 @@ export default function Pricing({
               (node 469:820). White gradient pill with the CTA's inset shadow. */}
           <div
             data-pricing-badge
-            className="absolute left-[179.5px] top-[66px] flex items-center justify-center rounded-[32px] bg-gradient-to-b from-white to-[#efefef] px-[20px] py-[5px] shadow-[inset_0px_-2px_1px_0px_#f2f2f2,inset_0px_-2px_2px_0px_rgba(0,0,0,0.5)] max-md:relative max-md:order-first max-md:left-auto max-md:top-auto max-md:z-10 max-md:-mb-[13px]"
+            className="absolute left-[179.5px] top-[66px] flex items-center justify-center rounded-[32px] bg-gradient-to-b from-white to-[#efefef] px-[20px] py-[5px] shadow-[inset_0px_-2px_1px_0px_#f2f2f2,inset_0px_-2px_2px_0px_rgba(0,0,0,0.5)] max-lap:relative max-lap:order-first max-lap:left-auto max-lap:top-auto max-lap:z-10 max-lap:-mb-[13px]"
           >
             <span className="whitespace-nowrap text-[14px] font-light text-[#263138]">
               most founders start here
@@ -138,12 +146,11 @@ export default function Pricing({
           <PlanCard
             data-pricing-card
             plan={FIXED_SPRINT}
-            cta="book a 15-min intro call"
+            cta="scope a sprint"
             ctaVariant="clear"
             // This plan is priced "from", so the scope is set on the call:
             // either the booking modal (homepage) or this page's own inline
             // calendar (/pricing) — see `bookingHref` in the header comment.
-            ctaBooking
             ctaHref={bookingHref}
             detailsHref={detailsHref}
             className="left-[591px] top-[169.54px]"
@@ -164,7 +171,7 @@ export default function Pricing({
               (node 469:855). Decorative; the gradient fades it in from the left. */}
           <ConnectorArrow
             data-pricing-arrow
-            className="pointer-events-none absolute left-[539px] top-0 h-[156px] w-[329.5px] max-md:hidden"
+            className="pointer-events-none absolute left-[539px] top-0 h-[156px] w-[329.5px] max-lap:hidden"
           />
         </div>
 
@@ -234,7 +241,6 @@ function PlanCard({
   priceNoteClassName,
   cta,
   ctaVariant,
-  ctaBooking = false,
   ctaHref,
   detailsHref,
   className,
@@ -247,12 +253,10 @@ function PlanCard({
   priceNoteClassName?: string;
   cta: string;
   ctaVariant: ButtonVariant;
-  /** Marks this plan's CTA as the BOOKING CTA (the fixed-sprint plan). Without
-   *  it the CTA is a plain <Button> with nothing wired — which is what the
-   *  subscription plan still is, waiting on Stripe. */
-  ctaBooking?: boolean;
-  /** Booking CTAs only: when set the CTA LINKS here (/pricing → its own inline
-   *  calendar); when omitted it opens the Cal.com modal. */
+  /** Every plan CTA books an intro call — there is deliberately no "plain
+   *  button" branch, so a CTA can't ship with nothing wired. When set the CTA
+   *  LINKS here (/pricing → its own inline calendar); when omitted it opens the
+   *  Cal.com modal. */
   ctaHref?: string;
   /** Where the small "see exactly what you're paying for" link under the CTA
    *  goes. Omitted → no link (see `detailsHref` on <Pricing>). */
@@ -263,7 +267,7 @@ function PlanCard({
 } & React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`absolute w-[555px] overflow-clip rounded-[20px] border-[1.5px] border-solid border-white/30 bg-gradient-to-b from-black/10 to-black/5 shadow-[inset_0_0_0_999px_rgba(255,255,255,0.06)] max-md:static max-md:w-full ${className ?? ""}`}
+      className={`absolute w-[555px] overflow-clip rounded-[20px] border-[1.5px] border-solid border-white/30 bg-gradient-to-b from-black/10 to-black/5 shadow-[inset_0_0_0_999px_rgba(255,255,255,0.06)] max-lap:static max-md:w-full ${className ?? ""}`}
       {...rest}
     >
       <div className={`mx-auto flex w-[408px] flex-col items-center gap-[30px] max-md:w-full max-md:gap-[24px] max-md:px-6 max-md:py-[36px] ${columnPadY}`}>
@@ -283,15 +287,13 @@ function PlanCard({
             to read as an appendix to the button, not the next block down. */}
         <div className="flex flex-col items-center gap-[12px]">
           {/* Booking CTA → either an anchor to a calendar on this page, or the
-              modal. Anything else → the plain, still-unwired <Button>. */}
-          {ctaBooking && ctaHref ? (
+              modal. */}
+          {ctaHref ? (
             <Button variant={ctaVariant} href={ctaHref}>
               {cta}
             </Button>
-          ) : ctaBooking ? (
-            <BookCallButton variant={ctaVariant}>{cta}</BookCallButton>
           ) : (
-            <Button variant={ctaVariant}>{cta}</Button>
+            <BookCallButton variant={ctaVariant}>{cta}</BookCallButton>
           )}
 
           {/* Quiet secondary route to the full breakdown. Same underline

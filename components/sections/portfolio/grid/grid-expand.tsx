@@ -30,6 +30,17 @@ import {
  * power3 still snaps through the middle.
  */
 const FLIGHT = 0.85;
+
+/**
+ * Reduced motion: every flight/morph/fade in the expand runs at zero duration,
+ * so a tile opens and closes as an instant swap instead of flying. Read per
+ * call (cheap) so it follows the OS setting without a reload.
+ */
+const motion = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? 0
+    : 1;
 /**
  * Quadratic in-out. Leaves the wall from rest and settles into the centre from
  * rest, with no sprint between — the calmest of the standard curves that still
@@ -279,7 +290,7 @@ export default function GridExpand({ projects }: { projects: CloudProject[] }) {
     gsap.to(panel, {
       width: to.width,
       height: to.height,
-      duration: MORPH,
+      duration: MORPH * motion(),
       ease: EASE_MORPH,
       // Width and height, not a transform: the two stages differ in SHAPE, and
       // a non-uniform scale is exactly what would distort the shot. This is one
@@ -357,7 +368,7 @@ export default function GridExpand({ projects }: { projects: CloudProject[] }) {
         const rewind = { y: scroller.scrollTop };
         gsap.to(rewind, {
           y: 0,
-          duration: FLIGHT,
+          duration: FLIGHT * motion(),
           ease: EASE_OPEN,
           onUpdate: () => {
             scroller.scrollTop = rewind.y;
@@ -366,8 +377,8 @@ export default function GridExpand({ projects }: { projects: CloudProject[] }) {
       }
     }
 
-    gsap.to(backdropRef.current, { opacity: 0, duration: FLIGHT * 0.8 });
-    if (wall) gsap.to(wall, { opacity: 1, duration: FLIGHT, ease: EASE_OPEN });
+    gsap.to(backdropRef.current, { opacity: 0, duration: FLIGHT * 0.8 * motion() });
+    if (wall) gsap.to(wall, { opacity: 1, duration: FLIGHT * motion(), ease: EASE_OPEN });
 
     // THE ORIGIN CAN BE GONE. It is very often a marquee CLONE, and the marquee
     // destroys and re-creates every clone on each rebuild — which a resize
@@ -380,7 +391,7 @@ export default function GridExpand({ projects }: { projects: CloudProject[] }) {
       gsap.to(panel, {
         opacity: 0,
         scale: 0.94,
-        duration: FLIGHT * 0.6,
+        duration: FLIGHT * 0.6 * motion(),
         ease: "power2.in",
         onComplete: land,
       });
@@ -408,7 +419,7 @@ export default function GridExpand({ projects }: { projects: CloudProject[] }) {
     gsap.to(panel, {
       width: folded.width,
       height: folded.height,
-      duration: FLIGHT,
+      duration: FLIGHT * motion(),
       ease: EASE_OPEN,
       onUpdate: () => applyMat(panel, panelScale(panel)),
     });
@@ -416,7 +427,7 @@ export default function GridExpand({ projects }: { projects: CloudProject[] }) {
       x: to.left + to.width / 2 - (from.left + from.width / 2),
       y: to.top + to.height / 2 - (from.top + from.height / 2),
       scale: to.width / folded.width,
-      duration: FLIGHT,
+      duration: FLIGHT * motion(),
       ease: EASE_OPEN,
       onComplete: land,
     });
@@ -585,10 +596,10 @@ export default function GridExpand({ projects }: { projects: CloudProject[] }) {
     gsap.fromTo(
       backdropRef.current,
       { opacity: 0 },
-      { opacity: 1, duration: FLIGHT * 0.8 },
+      { opacity: 1, duration: FLIGHT * 0.8 * motion() },
     );
     if (wall) {
-      gsap.to(wall, { opacity: WALL_DIM, duration: FLIGHT, ease: EASE_OPEN });
+      gsap.to(wall, { opacity: WALL_DIM, duration: FLIGHT * motion(), ease: EASE_OPEN });
     }
     gsap.fromTo(
       panel,
@@ -601,7 +612,7 @@ export default function GridExpand({ projects }: { projects: CloudProject[] }) {
         x: 0,
         y: 0,
         scale: 1,
-        duration: FLIGHT,
+        duration: FLIGHT * motion(),
         ease: EASE_OPEN,
         onUpdate: () => applyMat(panel, panelScale(panel)),
         onComplete: () => {

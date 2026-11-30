@@ -69,7 +69,7 @@ export default function Hero() {
       <Intro />
 
       {/* ascnd wordmark (node 77:174): top-center brand mark, glyph top ~55px
-          of the 982-tall hero, ~36px Product Sans Medium. Sits above the
+          of the 982-tall hero, ~36px Outfit Medium. Sits above the
           collage on plain sky. `data-wordmark-slot` is the intro's dock target. */}
       <div
         data-wordmark-slot
@@ -114,7 +114,13 @@ export default function Hero() {
           constant CTA→"trusted by founders" gap on every phone height (the hero
           floors at 850px), regardless of how many lines the headline wraps to.
           Desktop keeps top-[52.4%] unchanged. */}
-      <div className="absolute left-1/2 top-[52.4%] w-[775px] max-w-[calc(100vw-3rem)] -translate-x-1/2 max-md:top-auto max-md:bottom-[180px]">
+      {/* id="main" — the skip link's target (layout.tsx): the headline is where
+          the homepage's content starts, past the nav. */}
+      <div
+        id="main"
+        tabIndex={-1}
+        className="absolute left-1/2 top-[52.4%] w-[775px] max-w-[calc(100vw-3rem)] -translate-x-1/2 max-md:top-auto max-md:bottom-[180px]"
+      >
         <HeroText />
       </div>
     </section>

@@ -12,7 +12,7 @@
  * scale-invariant across viewports. Below md it steps up to 26vw so the three
  * mobile lines fill the narrow screen (the widest, "raised it.", spans ~97%).
  * Tracking −6.9276px and leading 0.961 come straight from the node. Weight is
- * Bold (700) — the heaviest Product Sans the project self-hosts; the design's
+ * Bold (700) — the heaviest Outfit weight the site uses; the design's
  * "Black" weight isn't in app/fonts.
  *
  * Layout: the text block is centered in the viewport (absolute center +
@@ -25,6 +25,9 @@
  */
 import { Fragment } from "react";
 import TaglineReveal from "./tagline-reveal";
+
+/** Horizontal room each per-letter clip gets for overhanging ink. */
+const OVERHANG = "0.08em";
 
 // The two DESKTOP lines. `breakBefore` is a char index at which a MOBILE-ONLY
 // line break is injected (and the separating space just before it collapsed), so
@@ -58,8 +61,12 @@ export default function Tagline() {
             holds BOTH the dim base and the bright fill so they roll up together;
             its padding-bottom gives descenders (the "y" in "you") room inside the
             clip, cancelled by the clip's negative margin so line spacing holds. */}
+        {/* Screen readers get the sentence once, as words; the per-letter
+            visual below is aria-hidden (it would otherwise be read out letter
+            by letter, twice — the dim base and the bright fill clone). */}
+        <span className="sr-only">{LINES.map((l) => l.text).join(" ")}</span>
         {LINES.map(({ text, breakBefore }, li) => (
-          <span key={li} data-tline className="block">
+          <span key={li} data-tline aria-hidden className="block">
             <span data-trise className="relative block">
               {text.split("").map((ch, i) => {
                 // A word-space must be a NON-BREAKING space: each char sits in its
@@ -88,19 +95,27 @@ export default function Tagline() {
                       className={`inline-block overflow-hidden align-bottom${
                         hideOnMobile ? " max-md:hidden" : ""
                       }`}
-                      style={{ marginBottom: "-0.22em" }}
+                      // Side room for glyphs whose ink overhangs their advance
+                      // (Outfit Bold's "e" at -0.03em tracking lost its right
+                      // edge to this clip). Padding widens the clip, the equal
+                      // negative margin cancels it, so letter positions hold.
+                      style={{ marginBottom: "-0.22em", paddingInline: OVERHANG, marginInline: `-${OVERHANG}` }}
                     >
                       <span
                         data-tchar
                         data-si={idx}
                         className="relative inline-block will-change-transform"
-                        style={{ paddingBottom: "0.22em" }}
+                        style={{ paddingBottom: "0.22em", paddingInline: OVERHANG, marginInline: `-${OVERHANG}` }}
                       >
                         <span className="text-white/25">{glyph}</span>
                         <span
                           aria-hidden
                           data-tfill
                           className="absolute inset-0 text-white"
+                          // Same inset as the mover's padding, so the bright
+                          // clone sits exactly over the dim glyph and its mask
+                          // box covers the overhang too.
+                          style={{ paddingInline: OVERHANG }}
                         >
                           {glyph}
                         </span>

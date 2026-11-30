@@ -15,12 +15,12 @@ export const CARD_COPY = {
 
 /** The request board rows (Card2, Figma 140:13791). The first is the ACTIVE
  *  row — it expands and types out the brief — the rest are the queue below. */
-export const ACTIVE_REQUEST = { task: "new landing page", tag: "UI/UX" } as const;
+export const ACTIVE_REQUEST = { task: "new landing page", tag: "product" } as const;
 export const REQUEST_QUEUE = [
-  { task: "saas marketing site", tag: "Design" },
-  { task: "front-end build", tag: "Dev" },
-  { task: "brand identity kit", tag: "Brand" },
-  { task: "pitch deck design", tag: "Design" },
+  { task: "saas marketing site", tag: "design" },
+  { task: "front-end build", tag: "dev" },
+  { task: "brand identity kit", tag: "brand" },
+  { task: "pitch deck design", tag: "design" },
 ] as const;
 
 export type ShotTile = {
@@ -53,8 +53,8 @@ export type ShotTile = {
  *  shot in CSS (the `pad`/`r`/`ri`/`blur` metrics below), so the design's glass
  *  border is back WITHOUT baking the sky into the pixels. */
 export const SHOT_TILES: ShotTile[] = [
-  { src: "/cards/shot-finance.png", alt: "Fintech dashboard concept", x: 0, y: 0, w: 295, h: 224, pad: 5.23, r: 11.5, ri: 7.12, blur: 2.09 },
-  { src: "/cards/shot-weightloss.png", alt: "Health app landing page", x: 1, y: 233, w: 294, h: 277, pad: 5.23, r: 11.5, ri: 6.54, blur: 2.09 },
-  { src: "/cards/shot-collage.png", alt: "Eyewear brand photography", x: 307, y: 49, w: 250, h: 234, pad: 5.39, r: 11.85, ri: 7.72, blur: 2.16 },
-  { src: "/cards/shot-taskma.png", alt: "Task manager web app", x: 306, y: 290, w: 288, h: 207, pad: 4.85, r: 10.66, ri: 3.49, blur: 1.94 },
+  { src: "/cards/shot-finance.webp", alt: "Fintech dashboard concept", x: 0, y: 0, w: 295, h: 224, pad: 5.23, r: 11.5, ri: 7.12, blur: 2.09 },
+  { src: "/cards/shot-weightloss.webp", alt: "Health app landing page", x: 1, y: 233, w: 294, h: 277, pad: 5.23, r: 11.5, ri: 6.54, blur: 2.09 },
+  { src: "/cards/shot-collage.webp", alt: "Eyewear brand photography", x: 307, y: 49, w: 250, h: 234, pad: 5.39, r: 11.85, ri: 7.72, blur: 2.16 },
+  { src: "/cards/shot-taskma.webp", alt: "Task manager web app", x: 306, y: 290, w: 288, h: 207, pad: 4.85, r: 10.66, ri: 3.49, blur: 1.94 },
 ];

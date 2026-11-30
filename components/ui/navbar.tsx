@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import gsap from "gsap";
-import { NAV_LINKS, SOCIAL_URLS } from "@/lib/nav-links";
+import { NAV_LINKS, SOCIAL_URLS, withHref } from "@/lib/nav-links";
 import { setMode } from "@/lib/theme/mode-store";
 import { useMode } from "@/lib/theme/use-mode";
 import AnchorLink from "./anchor-link";
@@ -25,10 +25,10 @@ import { useSlidingHighlight } from "./sliding-highlight";
 
 // Destinations come from lib/nav-links.ts (shared with the footer's row); the
 // order and the icon binding are this row's own — the menu leads with X.
-const SOCIALS = [
+const SOCIALS = withHref([
   { label: "X (Twitter)", href: SOCIAL_URLS.x, Icon: XSocial },
   { label: "Instagram", href: SOCIAL_URLS.instagram, Icon: InstagramSocial },
-];
+]);
 
 // Expand/collapse motion. There is ONE glass surface: the compact pill *is* the
 // menu, and on open it grows into the 406×365 panel — the element really
@@ -49,7 +49,10 @@ const OPEN = { top: 0, right: 0, bottom: 0, left: 0, borderRadius: 34 };
 const DURATION = 0.65;
 const EASE = "power2.inOut";
 const REDUCE_MOTION = "(prefers-reduced-motion: reduce)";
-const MOBILE_MQ = "(max-width: 767px)";
+// The bottom-bar layout runs below the `dock` breakpoint (1180px, globals.css)
+// rather than md: on tablets and small laptops the right-side vertical pill sat
+// on top of the giant tagline (Awwwards review S4). Must match `max-dock:`.
+const MOBILE_MQ = "(max-width: 1179px)";
 
 // The mobile pill is a HORIZONTAL capsule, not the desktop vertical one.
 const MOBILE_PILL_W = 140;
@@ -252,8 +255,8 @@ export default function Navbar() {
       // pill sits above the thumb, clear of the hero content, and the glass grows
       // UPWARD out of it (see closedState). The mobile frame is taller (h-420) to
       // hold the two-column open panel (nav links | theme column) over the bottom
-      // toggle bar. Desktop unchanged — max-md: only.
-      className="font-product pointer-events-none fixed right-[33px] top-[62.4%] z-[999] h-[365px] w-[406px] max-w-[calc(100vw-3rem)] -translate-y-1/2 max-md:left-1/2 max-md:right-auto max-md:top-auto max-md:bottom-[20px] max-md:h-[420px] max-md:-translate-x-1/2 max-md:translate-y-0"
+      // toggle bar. Desktop unchanged — max-dock: only.
+      className="font-product pointer-events-none fixed right-[33px] top-[62.4%] z-[999] h-[365px] w-[406px] max-w-[calc(100vw-3rem)] -translate-y-1/2 max-dock:left-1/2 max-dock:right-auto max-dock:top-auto max-dock:bottom-[20px] max-dock:h-[420px] max-dock:-translate-x-1/2 max-dock:translate-y-0"
     >
       {/* The one morphing glass surface. Its closed pill footprint is pinned
           here as the default/no-JS state; GSAP overrides the geometry inline on
@@ -272,7 +275,7 @@ export default function Navbar() {
         // behind it every scroll frame) — but the capsule reads as flat plastic
         // without it, and the glass is the point. Restored deliberately: the
         // cost is accepted, not overlooked.
-        className="pointer-events-none absolute bottom-[108px] left-[332px] right-[22px] top-[108px] rounded-[61px] border border-white/30 bg-white/10 shadow-[inset_0_0_28.3px_0_rgba(255,255,255,0.25)] backdrop-blur-[10px] max-md:bottom-0 max-md:left-[101px] max-md:right-[101px] max-md:top-[368px] max-md:rounded-[26px]"
+        className="pointer-events-none absolute bottom-[108px] left-[332px] right-[22px] top-[108px] rounded-[61px] border border-white/30 bg-white/10 shadow-[inset_0_0_28.3px_0_rgba(255,255,255,0.25)] backdrop-blur-[10px] max-dock:bottom-0 max-dock:left-[101px] max-dock:right-[101px] max-dock:top-[368px] max-dock:rounded-[26px]"
       />
 
       {/* Menu content — fixed in the nav frame (so it never slides as the box
@@ -287,7 +290,7 @@ export default function Navbar() {
       >
         <span
           data-menu-item
-          className="absolute left-[28px] top-[30px] text-[31px] font-medium leading-none tracking-[-0.03em] underline decoration-from-font underline-offset-[6px] opacity-0 max-md:top-[28px]"
+          className="absolute left-[28px] top-[30px] text-[31px] font-medium leading-none tracking-[-0.03em] underline decoration-from-font underline-offset-[6px] opacity-0 max-dock:top-[28px]"
         >
           menu
         </span>
@@ -295,7 +298,7 @@ export default function Navbar() {
         {/* Nav links — the left column. Desktop centres them in the frame; below
             md they sit top-left, leaving room to the right for the theme column
             and below for the bottom toggle bar. */}
-        <ul className="absolute left-[26px] top-1/2 flex -translate-y-1/2 flex-col gap-[10px] text-[25px] font-light leading-[1.1] tracking-[-0.03em] max-md:top-[84px] max-md:translate-y-0">
+        <ul className="absolute left-[26px] top-1/2 flex -translate-y-1/2 flex-col gap-[10px] text-[25px] font-light leading-[1.1] tracking-[-0.03em] max-dock:top-[84px] max-dock:translate-y-0">
           {NAV_LINKS.map((link) => {
             // The booking entry routes through <BookCallLink> — same link, but
             // it opens the Cal.com modal off /pricing (see lib/nav-links.ts).
@@ -326,7 +329,7 @@ export default function Navbar() {
           data-menu-item
           role="group"
           aria-label="Sky mode"
-          className="absolute right-[28px] top-[80px] hidden flex-col items-center gap-[6px] opacity-0 max-md:flex"
+          className="absolute right-[28px] top-[80px] hidden flex-col items-center gap-[6px] opacity-0 max-dock:flex"
         >
           {/* Travelling lit disc — see mode-switcher.tsx. On desktop this whole
               column is `display:none`, so it measures 0×0 and simply isn't
@@ -364,12 +367,12 @@ export default function Navbar() {
         <div
           data-menu-item
           aria-hidden
-          className="absolute left-[26px] right-[26px] bottom-[60px] hidden h-px bg-white/20 opacity-0 max-md:block"
+          className="absolute left-[26px] right-[26px] bottom-[60px] hidden h-px bg-white/20 opacity-0 max-dock:block"
         />
 
         <div
           data-menu-item
-          className="absolute left-[26px] top-[310px] flex items-center gap-[7px] opacity-0 max-md:top-[288px]"
+          className="absolute left-[26px] top-[310px] flex items-center gap-[7px] opacity-0 max-dock:top-[288px]"
         >
           {SOCIALS.map(({ label, href, Icon }) => (
             <a
@@ -401,9 +404,9 @@ export default function Navbar() {
         // menu-lines). Below md it becomes the horizontal bottom bar the glass
         // grows out of — pinned to the frame's bottom-centre, 140×52, logo LEFT +
         // lines/close RIGHT — and STAYS there while the panel expands above it
-        // (matching closedState's bottom-centre pill). max-md: only → desktop
+        // (matching closedState's bottom-centre pill). max-dock: only → desktop
         // unchanged.
-        className="pointer-events-auto absolute right-[22px] top-1/2 z-10 flex h-[149px] w-[52px] -translate-y-1/2 flex-col items-center justify-between pb-[22px] pt-[18px] text-white max-md:left-1/2 max-md:right-auto max-md:top-auto max-md:bottom-0 max-md:h-[52px] max-md:w-[140px] max-md:-translate-x-1/2 max-md:translate-y-0 max-md:flex-row max-md:justify-between max-md:gap-0 max-md:px-[26px] max-md:py-0"
+        className="pointer-events-auto absolute right-[22px] top-1/2 z-10 flex h-[149px] w-[52px] -translate-y-1/2 flex-col items-center justify-between pb-[22px] pt-[18px] text-white max-dock:left-1/2 max-dock:right-auto max-dock:top-auto max-dock:bottom-0 max-dock:h-[52px] max-dock:w-[140px] max-dock:-translate-x-1/2 max-dock:translate-y-0 max-dock:flex-row max-dock:justify-between max-dock:gap-0 max-dock:px-[26px] max-dock:py-0"
       >
         <Logo className="size-[30px]" />
         {/* One glyph that rotates hamburger ⇄ ✕ (menu-toggle-icon.tsx). Always

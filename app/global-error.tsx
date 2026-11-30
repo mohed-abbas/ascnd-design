@@ -77,7 +77,7 @@ export default function GlobalError({
             color: "rgba(255,255,255,0.78)",
           }}
         >
-          That&rsquo;s on us, not you. Try again — and if it keeps happening,
+          that&rsquo;s on us, not you. try again — and if it keeps happening,
           we&rsquo;d genuinely like to hear about it.
         </p>
 

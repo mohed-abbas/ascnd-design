@@ -4,7 +4,13 @@ import { useEffect, useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { makeCappedInvalidate } from "@/lib/perf/capped-invalidate";
-import { PER_PHRASE, PHRASES, REEL_STEP } from "./why-stay-data";
+import {
+  PER_PHRASE,
+  PER_PHRASE_MOBILE,
+  PHRASES,
+  REEL_STEP,
+  REEL_STEP_MOBILE,
+} from "./why-stay-data";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -78,98 +84,110 @@ export default function WhyStayReveal() {
       gsap.set(stage, { "--reel-y": "0px" });
     });
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Arm the hidden start before paint: reel at the first phrase, heading
-      // words dropped + faded + blurred, pill invisible.
-      gsap.set(stage, { "--reel-y": "0px" });
-      if (words.length)
-        gsap.set(words, {
-          yPercent: HEAD_RISE,
-          autoAlpha: 0,
-          filter: HEAD_BLUR_FROM,
-        });
-      if (pill) gsap.set(pill, { autoAlpha: 0, scale: 0.96 });
+    // Conditions form so the pin is rebuilt when the viewport crosses the phone
+    // breakpoint (the scroll budget per phrase differs there), not only when
+    // the motion preference changes. Same breakpoint as intro-state.ts.
+    mm.add(
+      {
+        motion: "(prefers-reduced-motion: no-preference)",
+        small: "(max-width: 768px)",
+      },
+      (ctx) => {
+        const { motion, small } = ctx.conditions as { motion: boolean; small: boolean };
+        if (!motion) return;
+        const perPhrase = small ? PER_PHRASE_MOBILE : PER_PHRASE;
+        // Arm the hidden start before paint: reel at the first phrase, heading
+        // words dropped + faded + blurred, pill invisible.
+        gsap.set(stage, { "--reel-y": "0px" });
+        if (words.length)
+          gsap.set(words, {
+            yPercent: HEAD_RISE,
+            autoAlpha: 0,
+            filter: HEAD_BLUR_FROM,
+          });
+        if (pill) gsap.set(pill, { autoAlpha: 0, scale: 0.96 });
 
-      // 1) Entrance (not pinned) — the glass pill fades/scales in while the
-      //    heading blur-reveals, tied to the section's approach so it's fully formed
-      //    exactly as the section top reaches the viewport top.
-      const enterTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: ENTER_START,
-          end: ENTER_END,
-          scrub: SCRUB,
-          invalidateOnRefresh: true,
-        },
-      });
-      if (pill)
-        enterTl.to(
-          pill,
-          { autoAlpha: 1, scale: 1, duration: PILL_DUR, ease: "power2.out" },
-          0,
-        );
-      if (words.length)
-        enterTl.to(
-          words,
-          {
-            yPercent: 0,
-            autoAlpha: 1,
-            filter: HEAD_BLUR_TO,
-            duration: HEAD_DUR,
-            ease: ROLL_EASE,
-            stagger: HEAD_STAGGER,
+        // 1) Entrance (not pinned) — the glass pill fades/scales in while the
+        //    heading blur-reveals, tied to the section's approach so it's fully formed
+        //    exactly as the section top reaches the viewport top.
+        const enterTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: ENTER_START,
+            end: ENTER_END,
+            scrub: SCRUB,
+            invalidateOnRefresh: true,
           },
-          0,
-        );
+        });
+        if (pill)
+          enterTl.to(
+            pill,
+            { autoAlpha: 1, scale: 1, duration: PILL_DUR, ease: "power2.out" },
+            0,
+          );
+        if (words.length)
+          enterTl.to(
+            words,
+            {
+              yPercent: 0,
+              autoAlpha: 1,
+              filter: HEAD_BLUR_TO,
+              duration: HEAD_DUR,
+              ease: ROLL_EASE,
+              stagger: HEAD_STAGGER,
+            },
+            0,
+          );
 
-      // 2) Pin — lock the section to the viewport and scrub the reel through
-      //    every phrase (one continuous glide, no dwell), then release so the
-      //    page scrolls on. A sine.inOut ease keeps the reel near-still right at
-      //    the lock and release, so the pin feels soft rather than snapping into
-      //    and out of motion. Pin distance scales with the phrase count.
-      //
-      //    The CSS var is written through a capped, snapped writer instead of
-      //    tweening it directly (docs/why-stay-glass-optimization.md O5): every
-      //    --reel-y change moves the reel BEHIND the glass pill, forcing its
-      //    whole backdrop displacement chain to re-evaluate. Tweened directly,
-      //    that ran at scroll-event rate (120/s on a fast panel) and kept
-      //    emitting sub-pixel deltas while the scrub eased to rest. Snapping to
-      //    device pixels dedupes the invisible writes, and makeCappedInvalidate
-      //    (the cloud canvases' throttle) caps the rest at heavyEffectFpsCap()
-      //    with a trailing write, so a scrub can never park one frame stale.
-      const reel = { y: 0 };
-      let lastWritten = 0;
-      const writeReel = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const snapped = Math.round(reel.y * dpr) / dpr;
-        if (snapped === lastWritten) return;
-        lastWritten = snapped;
-        stage.style.setProperty("--reel-y", `${snapped}px`);
-      };
-      const cappedWrite = makeCappedInvalidate(writeReel);
-      gsap.to(reel, {
-        y: -(N - 1) * REEL_STEP,
-        ease: REEL_EASE,
-        onUpdate: cappedWrite,
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: `+=${PER_PHRASE * (N - 1)}`,
-          pin: true,
-          // No anticipatePin: with Lenis' smoothed velocity it fires the lock a
-          // few px early and snaps the section into place (a harsh landing).
-          // Lenis already bounds frame-to-frame scroll deltas, so the plain pin
-          // engages exactly when the section top reaches the top — a smooth
-          // settle with no jump.
-          scrub: SCRUB,
-          invalidateOnRefresh: true,
-        },
-      });
+        // 2) Pin — lock the section to the viewport and scrub the reel through
+        //    every phrase (one continuous glide, no dwell), then release so the
+        //    page scrolls on. A sine.inOut ease keeps the reel near-still right at
+        //    the lock and release, so the pin feels soft rather than snapping into
+        //    and out of motion. Pin distance scales with the phrase count.
+        //
+        //    The CSS var is written through a capped, snapped writer instead of
+        //    tweening it directly (docs/why-stay-glass-optimization.md O5): every
+        //    --reel-y change moves the reel BEHIND the glass pill, forcing its
+        //    whole backdrop displacement chain to re-evaluate. Tweened directly,
+        //    that ran at scroll-event rate (120/s on a fast panel) and kept
+        //    emitting sub-pixel deltas while the scrub eased to rest. Snapping to
+        //    device pixels dedupes the invisible writes, and makeCappedInvalidate
+        //    (the cloud canvases' throttle) caps the rest at heavyEffectFpsCap()
+        //    with a trailing write, so a scrub can never park one frame stale.
+        const reel = { y: 0 };
+        let lastWritten = 0;
+        const writeReel = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const snapped = Math.round(reel.y * dpr) / dpr;
+          if (snapped === lastWritten) return;
+          lastWritten = snapped;
+          stage.style.setProperty("--reel-y", `${snapped}px`);
+        };
+        const cappedWrite = makeCappedInvalidate(writeReel);
+        gsap.to(reel, {
+          y: -(N - 1) * (small ? REEL_STEP_MOBILE : REEL_STEP),
+          ease: REEL_EASE,
+          onUpdate: cappedWrite,
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: `+=${perPhrase * (N - 1)}`,
+            pin: true,
+            // No anticipatePin: with Lenis' smoothed velocity it fires the lock a
+            // few px early and snaps the section into place (a harsh landing).
+            // Lenis already bounds frame-to-frame scroll deltas, so the plain pin
+            // engages exactly when the section top reaches the top — a smooth
+            // settle with no jump.
+            scrub: SCRUB,
+            invalidateOnRefresh: true,
+          },
+        });
 
-      // Drop a pending trailing write on media-query change / unmount (the
-      // gsap.set arming above owns the var's reset).
-      return () => cappedWrite.cancel();
-    });
+        // Drop a pending trailing write on media-query change / unmount (the
+        // gsap.set arming above owns the var's reset).
+        return () => cappedWrite.cancel();
+      },
+    );
 
     return () => mm.revert();
   }, []);

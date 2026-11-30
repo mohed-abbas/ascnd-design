@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { QUOTE_CYCLE_SECS, TESTIMONIALS } from "./testimonials-data";
+import { citeText, QUOTE_CYCLE_SECS, TESTIMONIALS } from "./testimonials-data";
 import { onQuoteAdvance } from "./testimonials-quote-advance";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -92,6 +92,12 @@ export default function TestimonialsQuoteReveal() {
     );
     if (!quote) return;
 
+    // The attribution line under the quote: fades out with the outgoing words
+    // and back in with the incoming ones, so a name never sits under the
+    // wrong quote.
+    const cite = section.querySelector<HTMLElement>("[data-testimonials-cite]");
+    const originalCite = cite?.textContent ?? "";
+
     const originalHTML = quote.innerHTML; // restored on teardown
     let split: SplitText | undefined;
     let inTween: gsap.core.Tween | undefined;
@@ -107,6 +113,7 @@ export default function TestimonialsQuoteReveal() {
     // Hide the quote synchronously, before fonts resolve, so no finished-state
     // flash shows if the page loads already scrolled here.
     gsap.set(quote, { autoAlpha: 0 });
+    if (cite) gsap.set(cite, { autoAlpha: 0 });
 
     // Hold the current quote for 5s (only while the section is on screen —
     // the clock pauses off-screen and resumes where it left off), then swap.
@@ -125,6 +132,14 @@ export default function TestimonialsQuoteReveal() {
         ...WORD_IN.to,
         onComplete: armTimer,
       });
+      // The name follows the quote's last words in.
+      if (cite)
+        gsap.to(cite, {
+          autoAlpha: 1,
+          duration: 0.5,
+          ease: "power2.out",
+          delay: Math.min(split.words.length * WORD_IN.to.stagger, 1.2),
+        });
     };
 
     const swap = () => {
@@ -133,6 +148,7 @@ export default function TestimonialsQuoteReveal() {
       // both so the exit owns the words and no stale timer double-swaps.
       inTween?.kill();
       timer?.kill();
+      if (cite) gsap.to(cite, { autoAlpha: 0, duration: 0.3, ease: "power2.in" });
       outTween = gsap.to(split.words, {
         ...WORD_OUT,
         onComplete: () => {
@@ -140,6 +156,7 @@ export default function TestimonialsQuoteReveal() {
           idx = (idx + 1) % TESTIMONIALS.length;
           split?.revert();
           quote.innerHTML = quoteMarkup(idx);
+          if (cite) cite.textContent = citeText(TESTIMONIALS[idx].author);
           playIn();
         },
       });
@@ -182,7 +199,7 @@ export default function TestimonialsQuoteReveal() {
     };
 
     // Defer until fonts are ready so SplitText measures the real glyph metrics
-    // (Product Sans + Instrument Serif) — otherwise words mis-measure on swap.
+    // (Outfit + Instrument Serif) — otherwise words mis-measure on swap.
     if (!document.fonts || document.fonts.status === "loaded") build();
     else document.fonts.ready.then(build);
 
@@ -196,6 +213,11 @@ export default function TestimonialsQuoteReveal() {
       outTween?.kill();
       split?.revert();
       quote.innerHTML = originalHTML; // back to the SSR quote
+      if (cite) {
+        gsap.killTweensOf(cite);
+        cite.textContent = originalCite;
+        gsap.set(cite, { clearProps: "opacity,visibility" });
+      }
       gsap.set(quote, { clearProps: "opacity,visibility" });
     };
   }, []);

@@ -100,10 +100,12 @@ const nextConfig: NextConfig = {
       "clouds",
       "fonts",
       "footer",
+      "logos",
       "portfolio",
       "rocks",
       "shots",
       "textures",
+      "timeline",
     ];
     return [
       ...imageDirs.map((dir) => ({

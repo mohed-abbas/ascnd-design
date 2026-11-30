@@ -16,7 +16,7 @@ const REDUCE_MOTION = "(prefers-reduced-motion: reduce)";
 
 /**
  * "everything that gets you up there" headline (Figma 371:8420) with the
- * staggered mixed-font layout — Instrument Serif "everything", Product Sans Bold
+ * staggered mixed-font layout — Instrument Serif "everything", Outfit Bold
  * "that gets you up" (design's Black isn't self-hosted; see pills.tsx), Product
  * Sans Light "there". Each line is absolutely positioned inside a fixed-height,
  * whitespace-nowrap block so it reads as one editorial cluster.
@@ -74,7 +74,7 @@ export default function PillsHeading() {
     };
 
     // Defer until fonts are ready so SplitText measures the real glyph metrics
-    // (Instrument Serif + Product Sans) — otherwise the words mis-measure on swap.
+    // (Instrument Serif + Outfit) — otherwise the words mis-measure on swap.
     if (!document.fonts || document.fonts.status === "loaded") build();
     else document.fonts.ready.then(build);
 

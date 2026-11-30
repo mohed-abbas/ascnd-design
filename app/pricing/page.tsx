@@ -13,7 +13,7 @@ import Timeline from "@/components/sections/timeline/timeline";
 import Wordmark from "@/components/ui/wordmark";
 
 const PRICING_DESCRIPTION =
-  "Two ways to work with us, same senior team either way. Subscribe and pause anytime, or scope a fixed sprint.";
+  "two ways to work with us, same senior team either way. subscribe and pause anytime, or scope a fixed sprint.";
 
 // `title` is just the leaf — the root layout's title.template wraps it into
 // "pricing - ascnd". Canonical/OG URLs are relative, resolved against the
@@ -67,7 +67,7 @@ export default function PricingPage() {
       <Navbar />
 
       {/* ascnd wordmark — top-center brand mark over the plain sky, matching the
-          hero's placement (glyph top ~40px, ~38px Product Sans Medium). Absolute
+          hero's placement (glyph top ~40px, ~38px Outfit Medium). Absolute
           to the page top (scrolls away with content). Masked slide-up reveal via
           [data-reveal], driven by ChromeReveal. Links home (cross-route here, so
           AnchorLink hands off to next/link — the shared fixed sky/cloud canvas
@@ -86,6 +86,9 @@ export default function PricingPage() {
           difference: this page carries the calendar itself (<BookACall/>, below),
           so the fixed-sprint CTA glides down to it instead of opening the modal
           the homepage uses. */}
+      {/* Skip-link target (layout.tsx). A marker rather than an id on <Pricing>,
+          which also renders on the homepage and would duplicate the id. */}
+      <div id="main" tabIndex={-1} />
       <Pricing bookingHref="#book" />
 
       {/* Supersize statement ("looking cheap costs more.") — same format and

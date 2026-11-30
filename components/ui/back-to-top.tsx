@@ -126,7 +126,7 @@ export default function BackToTop() {
       // z-1000 (over the z-999 nav, not under it) so the menu dissolves this
       // disc from ON TOP as it swallows it — underneath, the panel's edge would
       // drag across the disc as a visible seam. See menu-absorb.ts.
-      className={`group fixed right-[55px] top-[calc(62.4%_+_87px)] z-[1000] flex size-[52px] items-center justify-center rounded-full text-white transition-[opacity,transform] duration-300 ease-out max-md:bottom-[20px] max-md:right-[20px] max-md:top-auto ${
+      className={`group fixed right-[55px] top-[calc(62.4%_+_87px)] z-[1000] flex size-[52px] items-center justify-center rounded-full text-white transition-[opacity,transform] duration-300 ease-out max-dock:bottom-[20px] max-dock:right-[20px] max-dock:top-auto ${
         visible
           ? "pointer-events-auto visible translate-y-0 opacity-100"
           : "pointer-events-none invisible translate-y-[10px] opacity-0"

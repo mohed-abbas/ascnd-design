@@ -357,7 +357,7 @@ export default function Timeline() {
           >
             <div className="relative aspect-[192/141] w-[12.7cqw]">
               <Image
-                src="/timeline/day5-delivery.png"
+                src="/timeline/day5-delivery.webp"
                 alt="the first delivered design, landed straight on your board"
                 fill
                 sizes="13vw"
@@ -695,7 +695,7 @@ function TimelineMobileWidget({ k }: { k: Parameters<typeof beat>[0] }) {
     return (
       <div className="relative aspect-[192/141] w-[192px] max-w-full">
         <Image
-          src="/timeline/day5-delivery.png"
+          src="/timeline/day5-delivery.webp"
           alt="the first delivered design, landed straight on your board"
           fill
           sizes="192px"
@@ -763,19 +763,23 @@ function TimelineMobileWidget({ k }: { k: Parameters<typeof beat>[0] }) {
 function RollingText({ text }: { text: string }) {
   return (
     <>
-      {text.split("").map((c, i) =>
-        c === " " ? (
-          <span key={i} aria-hidden className="inline-block whitespace-pre">
-            {" "}
-          </span>
-        ) : (
-          <span key={i} className="inline-block overflow-hidden align-bottom">
-            <span data-char className="inline-block">
-              {c}
+      {/* The words, once, for screen readers; the letters are visual only. */}
+      <span className="sr-only">{text}</span>
+      <span aria-hidden>
+        {text.split("").map((c, i) =>
+          c === " " ? (
+            <span key={i} aria-hidden className="inline-block whitespace-pre">
+              {" "}
             </span>
-          </span>
-        ),
-      )}
+          ) : (
+            <span key={i} className="-mx-[0.08em] inline-block overflow-hidden px-[0.08em] align-bottom">
+              <span data-char className="inline-block">
+                {c}
+              </span>
+            </span>
+          ),
+        )}
+      </span>
     </>
   );
 }
@@ -873,7 +877,7 @@ function ProgressChip() {
           className="pointer-events-none flex items-center justify-center"
         >
           <span data-tl-prog-label-inner className="whitespace-nowrap">
-            <RollingText text="UI/UX" />
+            <RollingText text="product" />
           </span>
         </span>
       </span>

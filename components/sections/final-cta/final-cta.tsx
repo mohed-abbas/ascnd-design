@@ -1,3 +1,4 @@
+import { INTRO_CALL_LABEL } from "@/lib/cal/embed";
 import BookCallButton from "@/components/ui/book-call-button";
 import Button from "@/components/ui/button";
 import FinalCtaReveal from "./final-cta-reveal";
@@ -6,19 +7,18 @@ import FinalCtaReveal from "./final-cta-reveal";
  * "let's get you off the ground" — Figma frame 526:458 (FinalCTA).
  *
  * The closing call-to-action: a mixed-font heading (504:501) over a two-button
- * row (510:520) — a primary "choose a plan" and a glass "book a 15-min intro
- * call". Like every other section it renders at DESIGN SCALE (fixed px,
+ * row (510:520) — a primary "choose a plan" and a glass "book an intro call". Like every other section it renders at DESIGN SCALE (fixed px,
  * centre-anchored) and stays TRANSPARENT over the shared sky — the fixed
  * <Background/> (fill → grain → clouds) shows through, so the Figma mock's own
  * #62abff fill + grain are intentionally NOT reproduced here.
  *
  * Layout: a viewport-centred column —
  *   • Heading (504:501, 49px / −1.47px tracking / 1.1 leading): "let's get you
- *     off the " in Product Sans Light + "ground" in Instrument Serif — the same
+ *     off the " in Outfit Light + "ground" in Instrument Serif — the same
  *     italic-feel accent the other sections use.
  *   • Button row (510:520, gap-16px): both are the site's shared <Button>
  *     (components/ui/button.tsx) — "choose a plan" is `solid` (white-gradient
- *     fill, dark text, hover aura), "book a 15-min intro call" is `clear` (glass:
+ *     fill, dark text, hover aura), "book an intro call" is `clear` (glass:
  *     white/10 fill, white border, backdrop-blur). The design's two pills map
  *     1:1 onto those existing variants, so no new button styling is introduced.
  *
@@ -28,8 +28,7 @@ import FinalCtaReveal from "./final-cta-reveal";
  * no-JS / reduced-motion show the full CTA); the driver only hides + plays once
  * it knows it'll animate.
  *
- * "choose a plan" glides to the Pricing section (#plans). "book a 15-min intro
- * call" opens the Cal.com booking modal — it goes through the shared
+ * "choose a plan" glides to the Pricing section (#plans). "book an intro call" opens the Cal.com booking modal — it goes through the shared
  * <BookCallButton> (components/ui/book-call-button.tsx), so the event link and
  * booker config are configured once in lib/cal/embed.ts.
  */
@@ -58,7 +57,7 @@ export default function FinalCta() {
         {/* Word-by-word blur reveal on the heading (see final-cta-reveal.tsx). */}
         <FinalCtaReveal />
 
-        {/* Heading (504:501) — Product Sans Light with an Instrument Serif
+        {/* Heading (504:501) — Outfit Light with an Instrument Serif
             "ground". Fluid `text-display` token + em tracking (−0.03em == the
             design's −1.47px @ 49px, unchanged on desktop). Single-lined on
             desktop; wraps within the gutter below md. */}
@@ -83,7 +82,7 @@ export default function FinalCta() {
             choose a plan
           </Button>
           <BookCallButton className="max-md:w-full">
-            book a 15-min intro call
+            {INTRO_CALL_LABEL}
           </BookCallButton>
         </div>
       </div>

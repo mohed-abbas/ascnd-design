@@ -13,9 +13,9 @@
  * Layout (Figma frame 423:464, 726×214 at frame centre): a centred column,
  * `gap-48px`, text-centre —
  *   • Headline (423:465, 49px / −1.47px tracking / 1.1 leading): "who you're "
- *     and " with" in Product Sans Light (font-light), "working" in Instrument
+ *     and " with" in Outfit Light (font-light), "working" in Instrument
  *     Serif (font-instrument) — the same italic-feel accent the hero uses.
- *   • Paragraph (423:466, 25px / 1.1 leading, Product Sans Regular): the first
+ *   • Paragraph (423:466, 25px / 1.1 leading, Outfit Regular): the first
  *     sentence is full white; the remainder drops to white/60, exactly as the
  *     design fades the supporting copy.
  *
@@ -26,6 +26,11 @@
  * "working" can carry its own data-hook and get a distinct beat.
  */
 import WorkingWithReveal from "./working-with-reveal";
+
+/** The scroll-inked continuation — one string for the visual split and its
+ *  screen-reader twin, so the two can't drift. */
+const FILL_COPY =
+  "the people who\u2019ve been designing and shipping for startups for eight years. we called it ascnd because that\u2019s the job. take what you\u2019ve got, take it up a level.";
 
 export default function WorkingWith() {
   return (
@@ -47,7 +52,7 @@ export default function WorkingWith() {
           section's flex so its height drives the section (no absolute centring
           in a forced-full-height parent). */}
       <div className="flex w-[726px] flex-col items-center gap-[48px] text-center text-white max-md:w-full max-md:gap-[32px] max-md:px-6">
-        {/* Headline — Product Sans Light with an Instrument Serif "working".
+        {/* Headline — Outfit Light with an Instrument Serif "working".
             Each word is an inline-block span so it can rise/blur independently;
             the serif word carries data-ww-serif for its distinct settle+glow. */}
         <p
@@ -74,10 +79,11 @@ export default function WorkingWith() {
         <p data-ww-para className="text-[25px] leading-[1.1] max-md:text-[19px] max-md:leading-[1.25]">
           no matched freelancer, no rotating roster. same senior team every
           request,{" "}
-          <span data-ww-fill className="text-white/60">
-            the people who&rsquo;ve been designing and shipping for startups for
-            eight years. we called it ascnd because that&rsquo;s the job. take
-            what you&rsquo;ve got, take it up a level.
+          {/* The visual copy is split into letters for the ink sweep, so it's
+              hidden from screen readers; the sr-only twin carries the sentence. */}
+          <span className="sr-only">{FILL_COPY}</span>
+          <span data-ww-fill aria-hidden className="text-white/60">
+            {FILL_COPY}
           </span>
         </p>
       </div>

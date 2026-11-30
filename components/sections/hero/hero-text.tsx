@@ -1,9 +1,10 @@
+import { INTRO_CALL_LABEL } from "@/lib/cal/embed";
 import BookCallButton from "@/components/ui/book-call-button";
 import Button from "@/components/ui/button";
 
 /**
  * "Hero Text" — Figma node 103:22.
- * Headline (Product Sans Light, with an Instrument Serif "hiring" accent),
+ * Headline (Outfit Light, with an Instrument Serif "hiring" accent),
  * subtext, and the two CTAs. Stacked, centered, gap 23px.
  */
 export default function HeroText() {
@@ -55,7 +56,7 @@ export default function HeroText() {
               be href="#book" — an id that only exists on /pricing, so on the
               homepage the CTA did nothing at all. */}
           <BookCallButton className="max-md:w-full">
-            book a 15-min intro call
+            {INTRO_CALL_LABEL}
           </BookCallButton>
         </span>
       </div>

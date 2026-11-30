@@ -180,7 +180,7 @@ export type IntroSceneProps = {
   onReady?: () => void;
 };
 
-const FONT = "/fonts/product-sans-medium.typeface.json";
+const FONT = "/fonts/outfit-medium.typeface.json";
 
 /**
  * Device-pixel ratio for the INTRO phase (KNOWN TRAP #3).

@@ -29,7 +29,7 @@ const SPAN = 8;
  * "who you're working with" scroll motion (Figma node 423:412). Two independent
  * pieces:
  *
- *  HEADLINE (one-shot on enter) — the Product Sans words rise, fade and clear
+ *  HEADLINE (one-shot on enter) — the Outfit words rise, fade and clear
  *  from a soft blur, staggered; the Instrument Serif "working" is excluded and
  *  lands a beat later with a longer settle + a lingering white glow, so the
  *  mixed-font word is the focal moment.
@@ -63,7 +63,7 @@ export default function WorkingWithReveal() {
     const fill = section.querySelector<HTMLElement>("[data-ww-fill]");
     if (!words.length) return;
 
-    // The Product Sans words minus the serif "working" (its own beat).
+    // The Outfit words minus the serif "working" (its own beat).
     const plainWords = words.filter((w) => w !== serif);
 
     let ctx: gsap.Context | undefined;
@@ -130,11 +130,14 @@ export default function WorkingWithReveal() {
         // ── PARAGRAPH FILL (scrubbed) ─────────────────────────────────────
         // Split the dim continuation into chars and sweep their colour dim→lit
         // in reading order, tied to scroll. chars come back in DOM order, so the
-        // stagger runs left→right, line by line. `inline-block` (SplitText's
-        // default) breaks only at the preserved spaces, so wrapping is intact.
+        // stagger runs left→right, line by line. The chars sit inside WORD
+        // wrappers: a chars-only split makes every letter its own inline-block,
+        // and the browser may then wrap between ANY two letters ("startu / ps"
+        // at ~1024px). Words keep each word on one line. `aria: "none"` because
+        // the span is already aria-hidden with an sr-only twin (working-with.tsx).
         const para = section.querySelector<HTMLElement>("[data-ww-para]");
         if (fill && para) {
-          fillSplit = new SplitText(fill, { type: "chars" });
+          fillSplit = new SplitText(fill, { type: "words,chars", aria: "none" });
           gsap.fromTo(
             fillSplit.chars,
             { color: DIM },
@@ -161,7 +164,7 @@ export default function WorkingWithReveal() {
     };
 
     // Defer until fonts are ready so SplitText measures the real glyph metrics
-    // (Instrument Serif + Product Sans) — otherwise chars mis-measure on swap.
+    // (Instrument Serif + Outfit) — otherwise chars mis-measure on swap.
     if (!document.fonts || document.fonts.status === "loaded") build();
     else document.fonts.ready.then(build);
 

@@ -3,7 +3,7 @@ import RockArt from "@/components/ui/rock-art";
 import AnchorLink from "@/components/ui/anchor-link";
 import BookCallLink from "@/components/ui/book-call-link";
 import { InstagramSocial, XSocial } from "@/components/ui/icons";
-import { NAV_LINKS, SOCIAL_URLS } from "@/lib/nav-links";
+import { NAV_LINKS, SOCIAL_URLS, withHref } from "@/lib/nav-links";
 import FooterReveal from "./footer-reveal";
 import WordmarkTexture from "./wordmark-texture";
 import { WORDMARK_FX_ID, WORDMARK_LETTERS } from "./wordmark-fx";
@@ -45,24 +45,24 @@ import { WORDMARK_FX_ID, WORDMARK_LETTERS } from "./wordmark-fx";
  * Like the hero cliffs they drop below md (a phone screen can't hold two
  * full-height rocks + the giant wordmark).
  *
- * The wordmark is LIVE TEXT (Product Sans BOLD), not the old SVG export — the
+ * The wordmark is LIVE TEXT (Outfit BOLD), not the old SVG export — the
  * vector rendered subtly stretched, and real text stays crisp at any size.
  * Weight verified against the V4 vector's per-letter ink widths: they match
  * our Bold cut within 2–3% (Medium is 5–6% too narrow) — the residual is the
  * design vector being a slightly expanded cut, invisible at this scale.
- * Sizing is metric-derived (fontTools over app/fonts/ProductSans-Bold.woff2)
- * to hit the Figma 1197.04×338 box exactly:
- *   • "ascnd" Bold ink at tracking 0 is 2.653em wide × 0.732em tall; the box
- *     ratio (3.542) needs 2.5924em, so tracking −0.0151em closes the gap
+ * Sizing is metric-derived (re-measured 2026-11-30 for Outfit Bold, which
+ * replaced Product Sans — canvas measureText at 1000px) to keep the Figma
+ * 1197.04×338 box's proportions:
+ *   • "ascnd" Bold ink at tracking 0 is 2.6375em wide × 0.7385em tall; the box
+ *     ratio (3.542) needs 2.6158em, so tracking −0.0054em closes the gap
  *     (NOT the navbar Wordmark's −0.03em — too narrow for this box — which is
  *     why ui/wordmark.tsx isn't reused here).
- *   • The column is a CSS container (@container); font-size 100cqw/2.5924 =
- *     38.574cqw makes the ink span the column at every width (461.7px at the
- *     1197 cap → ink height ≈ 338px).
- *   • leading-none's line box still overhangs the ink (hhea ascent 0.96 /
- *     descent −0.253 → baseline at 0.8535em): 0.1375em above the "d", 0.1305em
- *     below the baseline overshoot. Negative em margins trim it so the
- *     column's 43px gap meters to the INK, like the Figma box did.
+ *   • The column is a CSS container (@container); font-size 100cqw/2.6158 =
+ *     38.229cqw makes the ink span the column at every width.
+ *   • leading-none's line box still overhangs the ink (ascent 1.0 / descent
+ *     −0.26 → baseline at 0.87em): 0.144em above the "d", 0.1175em below the
+ *     baseline overshoot. Negative em margins trim it so the column's 43px gap
+ *     meters to the INK, like the Figma box did.
  * Decorative (aria-hidden): the brand is already named in the page above.
  *
  * The nav entries come from lib/nav-links.ts — the SAME array the floating glass
@@ -99,15 +99,17 @@ const LEGAL = [
 // Destinations come from lib/nav-links.ts (shared with the glass menu's row);
 // the order and the icon binding are this row's own — the footer leads with
 // Instagram.
-const SOCIALS = [
+const SOCIALS = withHref([
   { label: "Instagram", href: SOCIAL_URLS.instagram, Icon: InstagramSocial },
   { label: "X (Twitter)", href: SOCIAL_URLS.x, Icon: XSocial },
-];
+]);
 
 // The V4 cutout, re-exported from the Figma master (node 746:4748's fill) at
-// its native 2838x3523 and pre-encoded to AVIF q80 — PSNR 44.3dB RGB / 58.0dB
-// alpha vs that master, i.e. visually lossless, and the same treatment
-// /rocks/*.avif get (see components/sections/hero/rock.tsx).
+// its native 2838x3523. First encoded at AVIF q80 (1.1 MB, PSNR 44.3dB RGB /
+// 58.0dB alpha vs the master); re-encoded 2026-11-30 at q42 / alpha q70, 4:4:4
+// (avifenc -s 4) to 369 KB for the Awwwards page-weight pass — no visible
+// difference at 1:1 on the grass and rock detail, and the footer shows it at
+// ≤0.9x on retina. The hero cliffs (/rocks/*.avif) keep their q80 encode.
 //
 // It replaces an 825x1024 PNG that had been exported at 0.29x of the master.
 // That file was SMALLER than the boxes below (1248x1549 and 1318x1635), so the
@@ -213,14 +215,14 @@ export default function Footer() {
         {/* Giant wordmark (746:4717) — live text sized to the Figma 1197×338
             box via font metrics (see header for the derivation of the cqw
             font-size and the ink-trimming margins). text-center: the line box
-            is the ADVANCE width (2.671em, side bearings included), slightly
+            is the ADVANCE width (side bearings included), slightly
             wider than the ink — centring leaves the ink spanning the column
             with a ~6px optical shift, invisible at this scale.
             FooterReveal drives its blur-rise via [data-footer-wordmark].
 
-            pointer-events-none is LOAD-BEARING, not tidiness. At 38.574cqw
-            (~461px) with leading-none this <p>'s box is ~461px tall, while the
-            ink-trimming margins (mt -0.1375em ≈ -63px) only pull it UP — a
+            pointer-events-none is LOAD-BEARING, not tidiness. At 38.229cqw
+            (~458px) with leading-none this <p>'s box is ~461px tall, while the
+            ink-trimming margins (mt -0.144em ≈ -66px) only pull it UP — a
             negative margin moves the box, it doesn't shrink it. So the box
             overlaps the nav row and the legal row stacked above it and, being
             later in DOM order at the same z, took every click on them. Hovers
@@ -231,14 +233,14 @@ export default function Footer() {
         <p
           data-footer-wordmark
           aria-hidden
-          className="pointer-events-none w-full whitespace-nowrap text-center font-product font-bold leading-none tracking-[-0.0151em] text-white select-none text-[38.574cqw] mt-[-0.1375em] mb-[-0.1305em]"
+          className="pointer-events-none w-full whitespace-nowrap text-center font-product font-bold leading-none tracking-[-0.0054em] text-white select-none text-[38.229cqw] mt-[-0.144em] mb-[-0.1175em]"
         >
           {/* One span per letter so each can be filtered on its own. Splitting
               text this way normally costs the kerning across the boundaries, so
               it was measured rather than assumed: split vs unsplit, in the
-              identical computed style, differ by 0.03px over a 1214px word —
-              Product Sans has no kern pairs for a-s-c-n-d, so the
-              metric-derived fit above is untouched. */}
+              identical computed style, differ by 0.01px over a 1156px word
+              (Outfit Bold, re-measured 2026-11-30), so the metric-derived fit
+              above is untouched. */}
           {WORDMARK_LETTERS.map((letter, i) => (
             <span key={i} data-fx-letter={i}>
               {letter}
