@@ -40,7 +40,19 @@ boundary for clouds and glass).
   single 768 boundary; reach for `sm` only with a concrete reason, and note it in
   that section's mini-plan.
 
-No new breakpoint tokens are defined — we use Tailwind defaults as-is.
+**Update 2026-11-30 (Awwwards review S4) — three breakpoints now:**
+
+| Token | Width | `max-*` applies | Used for |
+|---|---|---|---|
+| `md` | 769px | ≤768px | phone layouts (768 / iPad portrait counts as phone; matches every JS gate's `(max-width: 768px)`) |
+| `lap` | 1100px | ≤1099px | wide spatial blocks switch to their stacked layout: cards row, comparison table (card list), pricing cards (stacked at their 555px design width) |
+| `dock` | 1180px | ≤1179px | the floating side nav, sky switcher and back-to-top collapse into the bottom bar (navbar `MOBILE_MQ` must match) |
+
+At and above `lap`, those blocks — and the testimonial rock group from `md` up —
+**scale to fit** as one unit instead of overflowing: `[data-fit]` + `--fit-w`
+(and `--fit-h` for in-flow blocks) in globals.css "Design-frame fit". The
+testimonial 3D rocks read the same factor in JS (`useGroupFit`). Defined in the
+`@theme` block of globals.css.
 
 ---
 

@@ -19,6 +19,12 @@ export const PHRASES = [
 
 export const REEL_STEP = 118; // px between phrase centres (91px line + 27px gap)
 
+// Phones (≤768px): taller than the 133px pill, so during a hand-over the
+// outgoing and incoming phrases never both crowd the glass (Awwwards review
+// S7). Design px, before the stage's 0.4 phone scale. The markup reads it via
+// the --reel-step CSS var (globals.css), the driver via this constant.
+export const REEL_STEP_MOBILE = 150;
+
 // Scroll consumed per phrase while the section is PINNED (slower = softer
 // glide). Lives here (not in why-stay-reveal.tsx) because the pin's total
 // length is also consumed by the static cloud layer's why-stay conveyor

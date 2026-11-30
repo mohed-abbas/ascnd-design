@@ -33,7 +33,7 @@
  * everywhere (docs/why-stay-glass-optimization.md Decision 6). Previously the
  * single-map path was tier `low` only.
  */
-import GlassSurface from "@/components/ui/glass-surface";
+import WhyStayPill from "./why-stay-pill";
 import WhyStayReveal from "./why-stay-reveal";
 import { PHRASES, REEL_STEP } from "./why-stay-data";
 
@@ -143,7 +143,9 @@ export default function WhyStay() {
               <span
                 key={phrase}
                 className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-product text-[95px] font-bold leading-[0.961] tracking-[-2.85px] text-white"
-                style={{ top: `calc(50% + ${i * REEL_STEP}px)` }}
+                // --reel-step is REEL_STEP (desktop) / REEL_STEP_MOBILE (phones),
+                // set in globals.css so the switch is a pure media query.
+                style={{ top: `calc(50% + ${i} * var(--reel-step, ${REEL_STEP}px))` }}
               >
                 {phrase}
               </span>
@@ -151,40 +153,19 @@ export default function WhyStay() {
           </div>
         </div>
 
-        {/* Clear liquid-glass pill (Figma 302:1457) — <GlassSurface/> refracts the
-            reel text behind it (single-map displacement + static chromatic ring).
+        {/* Clear liquid-glass pill (Figma 302:1457) — <WhyStayPill/> (a
+            <GlassSurface/>) refracts the reel text behind it (single-map
+            displacement + static chromatic ring; phone-scaled distortion).
             Empty (no children); the wrapper carries the position + reveal hooks. */}
         <div
           data-whystay-pill
           aria-hidden
           className="pointer-events-none absolute left-0 top-[178px]"
         >
-          <GlassSurface
+          <WhyStayPill
             width={PILL_W}
             height={PILL_H}
             borderRadius={PILL_RADIUS}
-            borderWidth={0.07}
-            brightness={50}
-            opacity={0.9}
-            blur={12}
-            // 0 drops the feGaussianBlur primitive entirely (a full-region
-            // convolution per scrolled frame for a half-pixel soften — audit
-            // O4). The map's own baked blur carries the softness.
-            displace={0}
-            backgroundOpacity={0}
-            saturation={1}
-            distortionScale={-180}
-            redOffset={0}
-            greenOffset={10}
-            blueOffset={20}
-            // Single-map variant on EVERY tier (was: 3-channel on high/medium,
-            // single-map on low). One feDisplacementMap + a static chromatic
-            // ring at ~⅓ the filter cost — retires the per-frame chromatic
-            // chain that kept the pinned scrub off max fps on all hardware.
-            // Look trade accepted: live rim dispersion → static ring, already
-            // validated as close to the old high look (Decision 6).
-            chromatic={false}
-            className="max-w-full"
           />
         </div>
 

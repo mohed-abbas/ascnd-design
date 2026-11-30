@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import AscndAura from "./ascnd-aura";
 import ComparisonReveal from "./comparison-reveal";
 import { CheckMark, Dash } from "./comparison-icons";
@@ -72,23 +73,28 @@ export default function Comparison() {
           shorter than the block grows the section (page scrolls) instead of
           clipping it. Header and card are pinned inside (top:0 / top:211) rather
           than flow-spaced, matching the design's explicit positions. */}
-      <div className="relative h-[812px] w-[1360px] max-md:h-auto max-md:w-full max-md:flex max-md:flex-col max-md:items-center max-md:gap-[32px] max-md:px-6">
+      <div
+        // ≥1100px: the 1360×812 block scales to fit (globals.css "Design-frame
+        // fit"); below 1100px (`lap`) it's the stacked card list instead.
+        data-fit="top"
+        style={{ "--fit-w": "1360px", "--fit-h": "812px" } as CSSProperties}
+        className="relative h-[812px] w-[1360px] shrink-0 max-lap:h-auto max-lap:w-full max-lap:flex max-lap:flex-col max-lap:items-center max-lap:gap-[32px] max-lap:px-6">
         {/* Word-by-word blur reveal on the heading (see comparison-reveal.tsx). */}
         <ComparisonReveal />
         {/* Heading + supporting copy (469:550), pinned to the top and centred. */}
-        <div className="absolute left-1/2 top-0 flex w-[628px] -translate-x-1/2 flex-col items-center gap-[25px] text-center text-white max-md:static max-md:w-full max-md:translate-x-0 max-md:gap-[18px]">
+        <div className="absolute left-1/2 top-0 flex w-[628px] -translate-x-1/2 flex-col items-center gap-[25px] text-center text-white max-lap:static max-lap:w-full max-lap:translate-x-0 max-lap:gap-[18px]">
           <h2
             data-comparison-head
             className="text-display leading-[1.1] tracking-[-0.03em]"
           >
-            <span className="block whitespace-nowrap font-light max-md:whitespace-normal">
+            <span className="block whitespace-nowrap font-light max-lap:whitespace-normal">
               hiring, agencies, or freelancers?
             </span>
             <span className="block font-instrument">none of the above.</span>
           </h2>
           <p
             data-comparison-sub
-            className="w-[567px] text-body leading-normal tracking-[0.02em] max-md:w-full"
+            className="w-[567px] text-body leading-normal tracking-[0.02em] max-lap:w-full"
           >
             freelancers go quiet a week before launch. agencies can&rsquo;t be
             paused. hiring takes months. there&rsquo;s a fourth option.
@@ -102,7 +108,7 @@ export default function Comparison() {
             the rounded corners, so nothing else needs clipping. */}
         <div
           data-comparison-card
-          className="absolute left-0 top-[211px] h-[601px] w-[1360px] rounded-[20px] border-[1.5px] border-solid border-white/30 bg-gradient-to-b from-black/10 to-black/5 shadow-[inset_0_0_0_999px_rgba(255,255,255,0.06)] max-md:hidden"
+          className="absolute left-0 top-[211px] h-[601px] w-[1360px] rounded-[20px] border-[1.5px] border-solid border-white/30 bg-gradient-to-b from-black/10 to-black/5 shadow-[inset_0_0_0_999px_rgba(255,255,255,0.06)] max-lap:hidden"
         >
           {/* Featured-column highlight (469:554): a brighter panel behind the
               grid over the "ascnd" track, at full card height, wearing the
@@ -153,7 +159,7 @@ export default function Comparison() {
             data-comparison-card so the reveal blur-rises it too. */}
         <div
           data-comparison-card
-          className="hidden w-full max-w-[520px] flex-col gap-[16px] max-md:flex"
+          className="hidden w-full max-w-[520px] flex-col gap-[16px] max-lap:flex"
         >
           {COMPARISON_ROWS.map((row) => (
             <div

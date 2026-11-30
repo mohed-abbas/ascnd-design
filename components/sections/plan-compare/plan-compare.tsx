@@ -39,7 +39,10 @@ import {
 
 // The shared three-column track set. Header and every body row use it, so the
 // plan columns sit exactly above their values.
-const COLS = "grid-cols-[447px_358px_325px]";
+// Proportional, not fixed px: identical at the 1130px design width, and the
+// three columns shrink together below it (tablets/small laptops) instead of
+// the last column running off-screen (Awwwards review S4).
+const COLS = "grid-cols-[minmax(0,447fr)_minmax(0,358fr)_minmax(0,325fr)]";
 
 // A faint full-width rule (Figma Line229 / Line230), fading at both ends.
 const HAIRLINE = "h-px bg-gradient-to-r from-transparent via-white/25 to-transparent";
@@ -86,7 +89,7 @@ export default function PlanCompare() {
       // /pricing runs on the same boundary as the homepage.
       className="relative flex w-full items-center justify-center overflow-hidden py-section"
     >
-      <div className="w-[1130px] max-w-full max-md:px-6">
+      <div className="w-[1130px] max-w-[calc(100%-48px)] max-md:max-w-full max-md:px-6">
         <PlanCompareReveal />
 
         {/* Header — heading (col 1) + the two plan columns (col 2 / col 3). Below

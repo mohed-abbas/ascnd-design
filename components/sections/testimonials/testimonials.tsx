@@ -45,7 +45,10 @@ export default function Testimonials() {
           md it fills the section (absolute inset-0) so the four rocks re-anchor
           to the REAL viewport corners around the reflowed quote, instead of the
           1239px group's off-screen corners. */}
-      <div className="relative h-[595.775px] w-[1239.771px] max-md:absolute max-md:inset-0 max-md:h-auto max-md:w-auto">
+      <div
+        data-testimonials-group
+        className="relative h-[595.775px] w-[1239.771px] shrink-0 max-md:absolute max-md:inset-0 max-md:h-auto max-md:w-auto"
+      >
         {/* Rocks — 3D GLB canvas (capable devices) or flat PNG fallback.
             Rendered FIRST so the rings below paint on top of it. */}
         <TestimonialRocks />
@@ -98,35 +101,42 @@ export default function Testimonials() {
             </div>
           </div>
         ))}
-
-        {/* The pull-quote — centred in the group (box left 120, w 1000). Same
-            49px mixed-font heading treatment as the sibling sections; below md it
-            decouples from the group and centres in the viewport at the fluid
-            token size (the group scale would shrink it to ~14px — unreadable). */}
-        {/* figure / blockquote / figcaption: the quote and WHO said it travel
-            together, for screen readers as well as on screen. The cycling
-            driver swaps both (testimonials-quote-reveal.tsx). */}
-        <figure className="absolute left-[120px] top-[244px] m-0 w-[1000px] text-center max-md:left-0 max-md:right-0 max-md:top-1/2 max-md:w-auto max-md:-translate-y-1/2 max-md:px-6">
-          <blockquote className="m-0">
-            <p
-              data-testimonials-quote
-              className="relative z-10 text-display font-light leading-[1.1] tracking-[-0.03em] text-white [word-break:break-word]"
-            >
-              {quote.map((seg, i) => (
-                <span key={i} className={seg.serif ? "font-instrument" : undefined}>
-                  {seg.text}
-                </span>
-              ))}
-            </p>
-          </blockquote>
-          <figcaption
-            data-testimonials-cite
-            className="relative z-10 mt-[28px] text-body font-light leading-normal tracking-[0.02em] text-white/80 max-md:mt-[20px]"
-          >
-            {citeText(author)}
-          </figcaption>
-        </figure>
       </div>
+
+      {/* The pull-quote. A SIBLING of the rock group, not inside it, so when
+          the group scales to fit a narrower window (globals.css "Testimonials
+          fit") the quote keeps its full reading size. On desktop it sits where
+          it did inside the group (left 120 / top 244 of the 1239×595 group →
+          centred, 53.9px above the group's middle, that offset scaled with the
+          group). Same 49px mixed-font heading treatment as the sibling
+          sections; below md it centres in the viewport at the fluid token size
+          (the group scale would shrink it to ~14px — unreadable). */}
+      {/* figure / blockquote / figcaption: the quote and WHO said it travel
+          together, for screen readers as well as on screen. The cycling
+          driver swaps both (testimonials-quote-reveal.tsx). */}
+      <figure
+        data-testimonials-figure
+        className="absolute left-1/2 top-1/2 z-10 m-0 w-[1000px] max-w-[calc(100vw-48px)] -translate-x-1/2 text-center max-md:left-0 max-md:right-0 max-md:w-auto max-md:max-w-none max-md:translate-x-0 max-md:-translate-y-1/2 max-md:px-6"
+      >
+        <blockquote className="m-0">
+          <p
+            data-testimonials-quote
+            className="relative z-10 text-display font-light leading-[1.1] tracking-[-0.03em] text-white [word-break:break-word]"
+          >
+            {quote.map((seg, i) => (
+              <span key={i} className={seg.serif ? "font-instrument" : undefined}>
+                {seg.text}
+              </span>
+            ))}
+          </p>
+        </blockquote>
+        <figcaption
+          data-testimonials-cite
+          className="relative z-10 mt-[28px] text-body font-light leading-normal tracking-[0.02em] text-white/80 max-md:mt-[20px]"
+        >
+          {citeText(author)}
+        </figcaption>
+      </figure>
 
       <TestimonialsDrift />
       <TestimonialsQuoteReveal />

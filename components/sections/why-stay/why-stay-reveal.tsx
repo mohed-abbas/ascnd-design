@@ -4,7 +4,13 @@ import { useEffect, useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { makeCappedInvalidate } from "@/lib/perf/capped-invalidate";
-import { PER_PHRASE, PER_PHRASE_MOBILE, PHRASES, REEL_STEP } from "./why-stay-data";
+import {
+  PER_PHRASE,
+  PER_PHRASE_MOBILE,
+  PHRASES,
+  REEL_STEP,
+  REEL_STEP_MOBILE,
+} from "./why-stay-data";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -159,7 +165,7 @@ export default function WhyStayReveal() {
         };
         const cappedWrite = makeCappedInvalidate(writeReel);
         gsap.to(reel, {
-          y: -(N - 1) * REEL_STEP,
+          y: -(N - 1) * (small ? REEL_STEP_MOBILE : REEL_STEP),
           ease: REEL_EASE,
           onUpdate: cappedWrite,
           scrollTrigger: {

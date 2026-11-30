@@ -447,6 +447,7 @@ function Rock({
  */
 function Scene() {
   const asset = useRockAsset(); // suspends on useGLTF; host Suspense catches it
+  const fit = useGroupFit();
   // Store getter for the warm effect below — values fetched inside the effect
   // (not hook returns), which is also what lets it mutate gl.toneMapping
   // without tripping react-hooks/immutability.
@@ -528,18 +529,44 @@ function Scene() {
           the shaping and the hemisphere + rim keep the undersides from the old
           near-black. Kept light overall to match the Figma. */}
       <ModeLights material={asset.material} baseEnv={asset.env} />
-      {UNITS.map((u, i) => (
-        <Rock
-          key={i}
-          unit={u}
-          motion={MOTION3D[i % MOTION3D.length]}
-          index={i}
-          geometry={asset.geometry}
-          material={asset.material}
-        />
-      ))}
+      {/* The DOM group scales to fit narrower windows (globals.css
+          "Testimonials fit"), and the view's track scales with it — but the
+          camera keeps 1 world unit = 1 SCREEN px, so the rocks must be scaled
+          by the same factor or they drift off their rings. */}
+      <group scale={fit}>
+        {UNITS.map((u, i) => (
+          <Rock
+            key={i}
+            unit={u}
+            motion={MOTION3D[i % MOTION3D.length]}
+            index={i}
+            geometry={asset.geometry}
+            material={asset.material}
+          />
+        ))}
+      </group>
     </>
   );
+}
+
+/**
+ * The scale the DOM rock group renders at — the JS twin of globals.css
+ * "Testimonials fit": min(1, (viewport − 48px gutter) / 1239.771px) from the
+ * phone breakpoint up (this canvas only mounts above it). Keep the two in step.
+ */
+function readGroupFit(): number {
+  if (typeof window === "undefined") return 1;
+  return Math.min(1, (window.innerWidth - 48) / GROUP_W);
+}
+
+function useGroupFit(): number {
+  const [fit, setFit] = useState(readGroupFit);
+  useEffect(() => {
+    const onResize = () => setFit(readGroupFit());
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  return fit;
 }
 
 /** Point the shared rock material at an environment map (a three object, not
