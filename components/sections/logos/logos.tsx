@@ -85,9 +85,16 @@ export default function Logos() {
             with the edge-fade mask. justify-center keeps the single group
             centred in the static (no-JS / reduced-motion) fallback; the
             orchestrator switches to left-anchored before it animates. */}
+        {/* Height lock: the row's LAYOUT height stays the design's 30px (the
+            old 25px × 1.2 wordmark line). The block is bottom-anchored in the
+            hero (hero.tsx), so a taller row would push the caption up into the
+            CTAs. Logos taller than 30px (proxy-papers, 46px) overflow the track
+            by up to 8px a side into this viewport's py-2, which the -my-2 hands
+            back to the layout — the overflow-hidden and the edge-fade mask both
+            cover the padding box, so nothing is clipped. */}
         <div
           aria-hidden
-          className="flex w-full max-w-[1351px] justify-center overflow-hidden opacity-50"
+          className="-my-2 flex w-full max-w-[1351px] justify-center overflow-hidden py-2 opacity-50"
           style={{
             maskImage: EDGE_FADE,
             WebkitMaskImage: EDGE_FADE,
@@ -95,7 +102,7 @@ export default function Logos() {
         >
           <div
             data-logos-track
-            className="flex w-max items-center gap-[43px]"
+            className="flex h-[30px] w-max items-center gap-[43px]"
           >
             <div
               data-logos-group
