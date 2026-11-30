@@ -33,7 +33,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <main className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center text-white">
+    <main id="main" tabIndex={-1} className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center text-white">
       <Wordmark className="text-[28px]" />
 
       <h1 className="mt-14 max-w-[18ch] font-product text-[clamp(2rem,6vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">

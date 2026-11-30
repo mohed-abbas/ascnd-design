@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center text-white">
+    <main id="main" tabIndex={-1} className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center text-white">
       <Wordmark className="text-[28px]" />
 
       <p className="mt-14 font-mono text-[14px] uppercase tracking-[0.2em] text-white/70">

@@ -104,6 +104,7 @@ const nextConfig: NextConfig = {
       "rocks",
       "shots",
       "textures",
+      "timeline",
     ];
     return [
       ...imageDirs.map((dir) => ({

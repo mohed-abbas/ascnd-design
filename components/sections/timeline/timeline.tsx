@@ -357,7 +357,7 @@ export default function Timeline() {
           >
             <div className="relative aspect-[192/141] w-[12.7cqw]">
               <Image
-                src="/timeline/day5-delivery.png"
+                src="/timeline/day5-delivery.webp"
                 alt="the first delivered design, landed straight on your board"
                 fill
                 sizes="13vw"
@@ -695,7 +695,7 @@ function TimelineMobileWidget({ k }: { k: Parameters<typeof beat>[0] }) {
     return (
       <div className="relative aspect-[192/141] w-[192px] max-w-full">
         <Image
-          src="/timeline/day5-delivery.png"
+          src="/timeline/day5-delivery.webp"
           alt="the first delivered design, landed straight on your board"
           fill
           sizes="192px"

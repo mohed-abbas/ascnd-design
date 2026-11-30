@@ -105,10 +105,15 @@ export default function GridReveal({ rebuildKey }: { rebuildKey: string }) {
     // until the observer says it is worth playing.
     const timeline = gsap.timeline({ paused: true });
 
+    // Reduced motion: the entrance becomes a plain fade — no rise, no stagger.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const headingShift = reduce ? 0 : HEADING_SHIFT;
+    const columnShift = reduce ? 0 : COLUMN_SHIFT;
+
     if (heading) {
       timeline.fromTo(
         heading,
-        { opacity: 0, y: HEADING_SHIFT },
+        { opacity: 0, y: headingShift },
         {
           opacity: 1,
           y: 0,
@@ -128,15 +133,15 @@ export default function GridReveal({ rebuildKey }: { rebuildKey: string }) {
         opacity: 0,
         y: (_i, el: HTMLElement) =>
           Number(el.dataset.driftDirection ?? 1) > 0
-            ? -COLUMN_SHIFT
-            : COLUMN_SHIFT,
+            ? -columnShift
+            : columnShift,
       },
       {
         opacity: 1,
         y: 0,
         duration: COLUMN_DURATION,
         ease: EASE,
-        stagger: COLUMN_STAGGER,
+        stagger: reduce ? 0 : COLUMN_STAGGER,
         clearProps: "opacity,transform",
       },
       heading ? COLUMN_DELAY : 0,

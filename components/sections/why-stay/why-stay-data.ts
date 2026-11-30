@@ -25,5 +25,12 @@ export const REEL_STEP = 118; // px between phrase centres (91px line + 27px gap
 // (static-cloud-specs.ts) — one source, so reel and clouds can't drift apart.
 export const PER_PHRASE = 420;
 
-// Total extra scroll the pin adds to the section's crossing.
+// Phones (≤768px). The whole stage renders at scale 0.4 there, so the desktop
+// 420px per phrase made the pin ~3.6 screens of mostly empty sky (Awwwards
+// review S7). 150px keeps roughly the same scroll-per-visual-step as desktop
+// (420 × 0.4 ≈ 170) and brings the pin to under one screen.
+export const PER_PHRASE_MOBILE = 150;
+
+// Total extra scroll the pin adds to the section's crossing (desktop; phones
+// use PER_PHRASE_MOBILE — see why-stay-reveal.tsx).
 export const WHYSTAY_PIN_EXTRA = PER_PHRASE * (PHRASES.length - 1);

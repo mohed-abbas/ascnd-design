@@ -57,8 +57,9 @@ const PAUSE_EASE = 0.4;
  *    (per-tile promotion multiplies layer memory by the tile count for nothing).
  *  - Tier: no knob to read — see the registry note in lib/perf/tiers.ts.
  *
- * Reduced motion is NOT handled yet, deliberately: degradation is a later pass
- * (CLAUDE.md "feature first, degrade later", and §11 of the record).
+ * Reduced motion: the wall is built (clones and all, so it still fills the
+ * viewport) but never drifts — a still collage instead of a moving one.
+ * Read once per build; the OS setting takes effect on the next rebuild/load.
  */
 export default function GridMarquee({ rebuildKey }: { rebuildKey: string }) {
   useIsomorphicLayoutEffect(() => {
@@ -84,6 +85,9 @@ export default function GridMarquee({ rebuildKey }: { rebuildKey: string }) {
       cleanups.length = 0;
 
       const viewportHeight = viewport.clientHeight;
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
 
       columns.forEach((column) => {
         const track = column.querySelector<HTMLElement>("[data-grid-track]");
@@ -118,6 +122,9 @@ export default function GridMarquee({ rebuildKey }: { rebuildKey: string }) {
             .forEach((tile) => (tile.tabIndex = -1));
           track.appendChild(clone);
         }
+
+        // Reduced motion: keep the filled, static wall; no drift loop.
+        if (reduceMotion) return;
 
         const direction = Number(column.dataset.driftDirection ?? 1);
         const speed = Number(column.dataset.driftSpeed ?? 30);

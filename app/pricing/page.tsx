@@ -86,6 +86,9 @@ export default function PricingPage() {
           difference: this page carries the calendar itself (<BookACall/>, below),
           so the fixed-sprint CTA glides down to it instead of opening the modal
           the homepage uses. */}
+      {/* Skip-link target (layout.tsx). A marker rather than an id on <Pricing>,
+          which also renders on the homepage and would duplicate the id. */}
+      <div id="main" tabIndex={-1} />
       <Pricing bookingHref="#book" />
 
       {/* Supersize statement ("looking cheap costs more.") — same format and

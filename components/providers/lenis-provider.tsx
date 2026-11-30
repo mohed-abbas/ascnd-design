@@ -116,10 +116,16 @@ export default function LenisProvider({
    * transient mount-then-unmount of a real Lenis instance on phones. Locked at
    * mount, matching how every other heavy feature here decides.
    */
+  //
+  // The same native-scroll path also serves `prefers-reduced-motion: reduce`:
+  // the 1.8s glide is motion the user asked not to get, and native scrolling
+  // is exactly the reduced version (WCAG 2.3.3). Locked at mount like the
+  // touch check — switching the OS setting takes effect on the next load.
   const [isTouch] = useState(
     () =>
       typeof window !== "undefined" &&
-      window.matchMedia("(pointer: coarse)").matches,
+      (window.matchMedia("(pointer: coarse)").matches ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches),
   );
 
   // Stable options: an inline literal changes identity on every render, which

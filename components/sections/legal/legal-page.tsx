@@ -86,6 +86,8 @@ export function LegalPage({
           cloud-specs.ts / static-cloud-specs.ts rests its body cloud against this
           column's scroll crossing, so the three documents can be any length. */}
       <section
+        id="main"
+        tabIndex={-1}
         data-legal-prose
         className="relative w-full pb-section pt-[calc(var(--gap-section)+80px)]"
       >

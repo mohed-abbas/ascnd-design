@@ -105,9 +105,11 @@ const SOCIALS = withHref([
 ]);
 
 // The V4 cutout, re-exported from the Figma master (node 746:4748's fill) at
-// its native 2838x3523 and pre-encoded to AVIF q80 — PSNR 44.3dB RGB / 58.0dB
-// alpha vs that master, i.e. visually lossless, and the same treatment
-// /rocks/*.avif get (see components/sections/hero/rock.tsx).
+// its native 2838x3523. First encoded at AVIF q80 (1.1 MB, PSNR 44.3dB RGB /
+// 58.0dB alpha vs the master); re-encoded 2026-11-30 at q42 / alpha q70, 4:4:4
+// (avifenc -s 4) to 369 KB for the Awwwards page-weight pass — no visible
+// difference at 1:1 on the grass and rock detail, and the footer shows it at
+// ≤0.9x on retina. The hero cliffs (/rocks/*.avif) keep their q80 encode.
 //
 // It replaces an 825x1024 PNG that had been exported at 0.29x of the master.
 // That file was SMALLER than the boxes below (1248x1549 and 1318x1635), so the
