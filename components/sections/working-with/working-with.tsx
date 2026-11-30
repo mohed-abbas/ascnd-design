@@ -27,6 +27,11 @@
  */
 import WorkingWithReveal from "./working-with-reveal";
 
+/** The scroll-inked continuation — one string for the visual split and its
+ *  screen-reader twin, so the two can't drift. */
+const FILL_COPY =
+  "the people who\u2019ve been designing and shipping for startups for eight years. we called it ascnd because that\u2019s the job. take what you\u2019ve got, take it up a level.";
+
 export default function WorkingWith() {
   return (
     <section
@@ -74,10 +79,11 @@ export default function WorkingWith() {
         <p data-ww-para className="text-[25px] leading-[1.1] max-md:text-[19px] max-md:leading-[1.25]">
           no matched freelancer, no rotating roster. same senior team every
           request,{" "}
-          <span data-ww-fill className="text-white/60">
-            the people who&rsquo;ve been designing and shipping for startups for
-            eight years. we called it ascnd because that&rsquo;s the job. take
-            what you&rsquo;ve got, take it up a level.
+          {/* The visual copy is split into letters for the ink sweep, so it's
+              hidden from screen readers; the sr-only twin carries the sentence. */}
+          <span className="sr-only">{FILL_COPY}</span>
+          <span data-ww-fill aria-hidden className="text-white/60">
+            {FILL_COPY}
           </span>
         </p>
       </div>

@@ -3,7 +3,7 @@
  * the site:
  *   • the INLINE calendar that fills the glass box on /pricing
  *     (components/sections/book-a-call/cal-embed.tsx)
- *   • the "book a 15-min intro call" POPUP buttons
+ *   • the "book an intro call" POPUP buttons
  *     (components/ui/book-call-button.tsx), booted by
  *     components/providers/cal-provider.tsx
  *
@@ -16,6 +16,12 @@
  * dashboard generates for the ascnd `intro-session` event — keep them in sync
  * with it, not with a hand-tuned copy.
  */
+
+/**
+ * The label every intro-call CTA uses. The Cal.com event offers 15 AND 30
+ * minutes, so no button promises a length — one constant keeps them in step.
+ */
+export const INTRO_CALL_LABEL = "book an intro call";
 
 // "<cal-username>/<event-type-slug>". Env override for previews/staging.
 export const CAL_LINK = process.env.NEXT_PUBLIC_CAL_LINK ?? "ascndd/intro-session";

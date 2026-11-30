@@ -41,7 +41,7 @@ export default function Error({
       </h1>
 
       <p className="mt-5 max-w-[46ch] font-product text-[clamp(1rem,2.2vw,1.125rem)] leading-relaxed text-white/75">
-        That&rsquo;s on us, not you. Try again — and if it keeps happening,
+        that&rsquo;s on us, not you. try again — and if it keeps happening,
         we&rsquo;d genuinely like to hear about it.
       </p>
 

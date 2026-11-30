@@ -15,12 +15,12 @@ export const CARD_COPY = {
 
 /** The request board rows (Card2, Figma 140:13791). The first is the ACTIVE
  *  row — it expands and types out the brief — the rest are the queue below. */
-export const ACTIVE_REQUEST = { task: "new landing page", tag: "UI/UX" } as const;
+export const ACTIVE_REQUEST = { task: "new landing page", tag: "product" } as const;
 export const REQUEST_QUEUE = [
-  { task: "saas marketing site", tag: "Design" },
-  { task: "front-end build", tag: "Dev" },
-  { task: "brand identity kit", tag: "Brand" },
-  { task: "pitch deck design", tag: "Design" },
+  { task: "saas marketing site", tag: "design" },
+  { task: "front-end build", tag: "dev" },
+  { task: "brand identity kit", tag: "brand" },
+  { task: "pitch deck design", tag: "design" },
 ] as const;
 
 export type ShotTile = {

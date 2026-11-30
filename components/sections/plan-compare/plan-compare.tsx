@@ -130,23 +130,17 @@ export default function PlanCompare() {
                   {col.note}
                 </p>
               </div>
-              {/* The booking column links to this page's calendar; the other is
-                  still unwired (see PlanColumn.ctaHref). CTA_MOBILE trims the
+              {/* Both columns link to this page's calendar (see
+                  PlanColumn.ctaHref). CTA_MOBILE trims the
                   shared button's padding/size so "book a call" clears a half-
                   width track without wrapping. */}
-              {col.ctaHref ? (
-                <Button
-                  variant={col.ctaVariant}
-                  href={col.ctaHref}
-                  className={CTA_MOBILE}
-                >
-                  {col.cta}
-                </Button>
-              ) : (
-                <Button variant={col.ctaVariant} className={CTA_MOBILE}>
-                  {col.cta}
-                </Button>
-              )}
+              <Button
+                variant={col.ctaVariant}
+                href={col.ctaHref}
+                className={CTA_MOBILE}
+              >
+                {col.cta}
+              </Button>
             </div>
           ))}
         </div>

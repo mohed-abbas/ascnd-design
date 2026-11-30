@@ -130,11 +130,14 @@ export default function WorkingWithReveal() {
         // ── PARAGRAPH FILL (scrubbed) ─────────────────────────────────────
         // Split the dim continuation into chars and sweep their colour dim→lit
         // in reading order, tied to scroll. chars come back in DOM order, so the
-        // stagger runs left→right, line by line. `inline-block` (SplitText's
-        // default) breaks only at the preserved spaces, so wrapping is intact.
+        // stagger runs left→right, line by line. The chars sit inside WORD
+        // wrappers: a chars-only split makes every letter its own inline-block,
+        // and the browser may then wrap between ANY two letters ("startu / ps"
+        // at ~1024px). Words keep each word on one line. `aria: "none"` because
+        // the span is already aria-hidden with an sr-only twin (working-with.tsx).
         const para = section.querySelector<HTMLElement>("[data-ww-para]");
         if (fill && para) {
-          fillSplit = new SplitText(fill, { type: "chars" });
+          fillSplit = new SplitText(fill, { type: "words,chars", aria: "none" });
           gsap.fromTo(
             fillSplit.chars,
             { color: DIM },

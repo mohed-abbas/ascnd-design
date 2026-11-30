@@ -61,10 +61,19 @@ export const NAV_LINKS: NavLink[] = [
  * icon component, so the arrays themselves stay local — icons are components,
  * not data, and don't belong in lib/.
  *
- * ⚠️ `instagram` is still the bare domain, not a profile. Replace it with the
- * real handle URL before launch, the way `x` now is.
+ * A profile that doesn't exist yet is `null`, and both rows drop it, so a
+ * missing handle hides the icon instead of linking to a platform's homepage.
+ * `instagram` is null until the ascnd account is live — set it to the profile
+ * URL then and both rows pick it up.
  */
-export const SOCIAL_URLS = {
+export const SOCIAL_URLS: { x: string | null; instagram: string | null } = {
   x: "https://x.com/ascnddd",
-  instagram: "https://instagram.com",
-} as const;
+  instagram: null,
+};
+
+/** Narrows a social row to the entries that have a real destination. */
+export function withHref<T extends { href: string | null }>(
+  items: readonly T[],
+): (T & { href: string })[] {
+  return items.filter((item): item is T & { href: string } => item.href !== null);
+}

@@ -32,8 +32,10 @@ const DETAILS_CTA = "see exactly what you're paying for";
  * (docs/backdrop-filter-sweep.md). CTAs reuse the shared <Button> (solid =
  * white gradient + rainbow hover aura; clear = liquid glass).
  *
- * THIS SECTION RENDERS ON BOTH ROUTES, so the fixed-sprint plan's "book a 15-min
- * intro call" CTA can't hard-code one behaviour — hence `bookingHref`:
+ * BOTH plan CTAs book an intro call (nobody subscribes at $5,995/mo without
+ * talking first; a Stripe Payment Link joins later as a secondary route). THIS
+ * SECTION RENDERS ON BOTH ROUTES, so those CTAs can't hard-code one behaviour —
+ * hence `bookingHref`:
  *   • omitted (the homepage) — the CTA opens the Cal.com booking MODAL, because
  *     the homepage has no calendar of its own to send anyone to.
  *   • "#book" (/pricing) — it glides to that page's inline calendar
@@ -107,8 +109,9 @@ export default function Pricing({
           <PlanCard
             data-pricing-card
             plan={SUBSCRIPTION}
-            cta="start your subscription"
+            cta="start with an intro call"
             ctaVariant="solid"
+            ctaHref={bookingHref}
             detailsHref={detailsHref}
             className="left-0 top-[79px] max-md:mb-[40px]"
             price={
@@ -138,12 +141,11 @@ export default function Pricing({
           <PlanCard
             data-pricing-card
             plan={FIXED_SPRINT}
-            cta="book a 15-min intro call"
+            cta="scope a sprint"
             ctaVariant="clear"
             // This plan is priced "from", so the scope is set on the call:
             // either the booking modal (homepage) or this page's own inline
             // calendar (/pricing) — see `bookingHref` in the header comment.
-            ctaBooking
             ctaHref={bookingHref}
             detailsHref={detailsHref}
             className="left-[591px] top-[169.54px]"
@@ -234,7 +236,6 @@ function PlanCard({
   priceNoteClassName,
   cta,
   ctaVariant,
-  ctaBooking = false,
   ctaHref,
   detailsHref,
   className,
@@ -247,12 +248,10 @@ function PlanCard({
   priceNoteClassName?: string;
   cta: string;
   ctaVariant: ButtonVariant;
-  /** Marks this plan's CTA as the BOOKING CTA (the fixed-sprint plan). Without
-   *  it the CTA is a plain <Button> with nothing wired — which is what the
-   *  subscription plan still is, waiting on Stripe. */
-  ctaBooking?: boolean;
-  /** Booking CTAs only: when set the CTA LINKS here (/pricing → its own inline
-   *  calendar); when omitted it opens the Cal.com modal. */
+  /** Every plan CTA books an intro call — there is deliberately no "plain
+   *  button" branch, so a CTA can't ship with nothing wired. When set the CTA
+   *  LINKS here (/pricing → its own inline calendar); when omitted it opens the
+   *  Cal.com modal. */
   ctaHref?: string;
   /** Where the small "see exactly what you're paying for" link under the CTA
    *  goes. Omitted → no link (see `detailsHref` on <Pricing>). */
@@ -283,15 +282,13 @@ function PlanCard({
             to read as an appendix to the button, not the next block down. */}
         <div className="flex flex-col items-center gap-[12px]">
           {/* Booking CTA → either an anchor to a calendar on this page, or the
-              modal. Anything else → the plain, still-unwired <Button>. */}
-          {ctaBooking && ctaHref ? (
+              modal. */}
+          {ctaHref ? (
             <Button variant={ctaVariant} href={ctaHref}>
               {cta}
             </Button>
-          ) : ctaBooking ? (
-            <BookCallButton variant={ctaVariant}>{cta}</BookCallButton>
           ) : (
-            <Button variant={ctaVariant}>{cta}</Button>
+            <BookCallButton variant={ctaVariant}>{cta}</BookCallButton>
           )}
 
           {/* Quiet secondary route to the full breakdown. Same underline

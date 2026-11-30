@@ -30,11 +30,11 @@ export type PlanColumn = {
   /** CTA label + which shared <Button> skin it uses. */
   readonly cta: string;
   readonly ctaVariant: ButtonVariant;
-  /** Where the CTA points. This section is /pricing-only, so the booking CTA
-   *  glides to that page's own inline calendar (#book, book-a-call.tsx) rather
-   *  than opening the Cal.com modal — the homepage is the only place that
-   *  modal is used. Omitted → the CTA is still unwired (waiting on Stripe). */
-  readonly ctaHref?: string;
+  /** Where the CTA points. Required, so a column can't ship a dead button.
+   *  This section is /pricing-only, so both CTAs glide to that page's own
+   *  inline calendar (#book, book-a-call.tsx) rather than opening the Cal.com
+   *  modal — every plan starts with an intro call until Stripe is live. */
+  readonly ctaHref: string;
 };
 
 export const PLAN_COLUMNS: readonly PlanColumn[] = [
@@ -42,8 +42,9 @@ export const PLAN_COLUMNS: readonly PlanColumn[] = [
     key: "subscription",
     title: "subscription",
     note: "$5,995 / month",
-    cta: "start now",
+    cta: "book a call",
     ctaVariant: "solid",
+    ctaHref: "#book",
   },
   {
     key: "fixed-sprint",
@@ -138,6 +139,7 @@ export const CATEGORIES: readonly CompareCategory[] = [
       { label: "responsive across devices", subscription: "check", fixedSprint: "check" },
       { label: "deployment to vercel", subscription: "check", fixedSprint: "check" },
       { label: "basic cms wiring", subscription: "check", fixedSprint: "check" },
+      { label: "back-end and api development", subscription: "check", fixedSprint: "check" },
     ],
   },
   {
@@ -168,10 +170,10 @@ export const CATEGORIES: readonly CompareCategory[] = [
     Icon: DontIcon,
     rows: [
       {
-        label: "backend development",
+        label: "print, packaging and merch",
         subscription: "cross",
         fixedSprint: "cross",
-        note: "we build the front-end and integrate with your api",
+        note: "we design digital — pitch decks included, as files",
       },
       {
         label: "paid ads management",

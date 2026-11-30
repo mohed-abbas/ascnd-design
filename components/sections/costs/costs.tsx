@@ -54,8 +54,12 @@ export default function Costs() {
             BOTH the dim base and the bright fill so they roll up together; its
             padding-bottom gives descenders room inside the clip, cancelled by the
             clip's negative margin so line spacing holds. */}
+        {/* Screen readers get the sentence once, as words; the per-letter
+            visual below is aria-hidden (it would otherwise be read out letter
+            by letter, twice — the dim base and the bright fill clone). */}
+        <span className="sr-only">{LINES.map((l) => l.text).join(" ")}</span>
         {LINES.map(({ text, breakBefore }, li) => (
-          <span key={li} data-tline className="block">
+          <span key={li} data-tline aria-hidden className="block">
             <span data-trise className="relative block">
               {text.split("").map((ch, i) => {
                 // A word-space must be a NON-BREAKING space: each char sits in its

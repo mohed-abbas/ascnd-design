@@ -14,8 +14,8 @@ import AnchorLink from "./anchor-link";
  * The site's CTA button — factored out of the two hero CTAs (hero-text.tsx,
  * Figma node 103:22). ONE component, two skins via `variant`:
  *   • solid — white gradient fill + dark text, the primary action ("see plans").
- *   • clear — liquid-glass: white border, white/10 fill, backdrop blur ("book a
- *     15-min intro call").
+ *   • clear — liquid-glass: white border, white/10 fill, backdrop blur ("book an
+ *     intro call").
  *
  * Both share the exact same shape (rounded-[32px], px-20/py-7, 16px), so the
  * geometry lives here once and only the SURFACE differs per variant — the reason

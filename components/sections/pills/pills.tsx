@@ -77,9 +77,7 @@ export default function Pills() {
               }
             >
               <span
-                className={`whitespace-nowrap text-[20px] leading-[1.1] tracking-[-0.6px] text-white ${
-                  p.lower ? "lowercase" : ""
-                }`}
+                className="whitespace-nowrap text-[20px] leading-[1.1] tracking-[-0.6px] text-white"
               >
                 {p.label}
               </span>

@@ -3,7 +3,7 @@ import RockArt from "@/components/ui/rock-art";
 import AnchorLink from "@/components/ui/anchor-link";
 import BookCallLink from "@/components/ui/book-call-link";
 import { InstagramSocial, XSocial } from "@/components/ui/icons";
-import { NAV_LINKS, SOCIAL_URLS } from "@/lib/nav-links";
+import { NAV_LINKS, SOCIAL_URLS, withHref } from "@/lib/nav-links";
 import FooterReveal from "./footer-reveal";
 import WordmarkTexture from "./wordmark-texture";
 import { WORDMARK_FX_ID, WORDMARK_LETTERS } from "./wordmark-fx";
@@ -99,10 +99,10 @@ const LEGAL = [
 // Destinations come from lib/nav-links.ts (shared with the glass menu's row);
 // the order and the icon binding are this row's own — the footer leads with
 // Instagram.
-const SOCIALS = [
+const SOCIALS = withHref([
   { label: "Instagram", href: SOCIAL_URLS.instagram, Icon: InstagramSocial },
   { label: "X (Twitter)", href: SOCIAL_URLS.x, Icon: XSocial },
-];
+]);
 
 // The V4 cutout, re-exported from the Figma master (node 746:4748's fill) at
 // its native 2838x3523 and pre-encoded to AVIF q80 — PSNR 44.3dB RGB / 58.0dB

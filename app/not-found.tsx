@@ -34,7 +34,7 @@ export default function NotFound() {
       </h1>
 
       <p className="mt-5 max-w-[46ch] font-product text-[clamp(1rem,2.2vw,1.125rem)] leading-relaxed text-white/75">
-        The link you followed doesn&rsquo;t point anywhere on the site. Nothing
+        the link you followed doesn&rsquo;t point anywhere on the site. nothing
         broke — the address just isn&rsquo;t one of ours.
       </p>
 

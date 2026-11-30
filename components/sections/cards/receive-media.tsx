@@ -254,13 +254,16 @@ export default function ReceiveMedia() {
               ref={labelRef}
               className="whitespace-nowrap font-product text-[21.333px] leading-[1.2] text-[#263138]"
             >
-              {DELIVERED.split("").map((c, i) => (
-                <span key={i} className="inline-block overflow-hidden align-bottom">
-                  <span data-char className="inline-block">
-                    {c}
+              <span className="sr-only">{DELIVERED}</span>
+              <span aria-hidden>
+                {DELIVERED.split("").map((c, i) => (
+                  <span key={i} className="inline-block overflow-hidden align-bottom">
+                    <span data-char className="inline-block">
+                      {c}
+                    </span>
                   </span>
-                </span>
-              ))}
+                ))}
+              </span>
             </span>
           </div>
         </div>

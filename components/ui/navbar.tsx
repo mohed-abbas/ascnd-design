@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import gsap from "gsap";
-import { NAV_LINKS, SOCIAL_URLS } from "@/lib/nav-links";
+import { NAV_LINKS, SOCIAL_URLS, withHref } from "@/lib/nav-links";
 import { setMode } from "@/lib/theme/mode-store";
 import { useMode } from "@/lib/theme/use-mode";
 import AnchorLink from "./anchor-link";
@@ -25,10 +25,10 @@ import { useSlidingHighlight } from "./sliding-highlight";
 
 // Destinations come from lib/nav-links.ts (shared with the footer's row); the
 // order and the icon binding are this row's own — the menu leads with X.
-const SOCIALS = [
+const SOCIALS = withHref([
   { label: "X (Twitter)", href: SOCIAL_URLS.x, Icon: XSocial },
   { label: "Instagram", href: SOCIAL_URLS.instagram, Icon: InstagramSocial },
-];
+]);
 
 // Expand/collapse motion. There is ONE glass surface: the compact pill *is* the
 // menu, and on open it grows into the 406×365 panel — the element really

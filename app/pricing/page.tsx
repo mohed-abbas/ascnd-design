@@ -13,7 +13,7 @@ import Timeline from "@/components/sections/timeline/timeline";
 import Wordmark from "@/components/ui/wordmark";
 
 const PRICING_DESCRIPTION =
-  "Two ways to work with us, same senior team either way. Subscribe and pause anytime, or scope a fixed sprint.";
+  "two ways to work with us, same senior team either way. subscribe and pause anytime, or scope a fixed sprint.";
 
 // `title` is just the leaf — the root layout's title.template wraps it into
 // "pricing - ascnd". Canonical/OG URLs are relative, resolved against the

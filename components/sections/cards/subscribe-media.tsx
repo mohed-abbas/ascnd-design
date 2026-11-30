@@ -50,19 +50,23 @@ const NO_SHADOW =
 function RollingText({ text }: { text: string }) {
   return (
     <>
-      {text.split("").map((c, i) =>
-        c === " " ? (
-          <span key={i} aria-hidden className="inline-block whitespace-pre">
-            {" "}
-          </span>
-        ) : (
-          <span key={i} className="inline-block overflow-hidden align-bottom">
-            <span data-char className="inline-block">
-              {c}
+      {/* The words, once, for screen readers; the letters are visual only. */}
+      <span className="sr-only">{text}</span>
+      <span aria-hidden>
+        {text.split("").map((c, i) =>
+          c === " " ? (
+            <span key={i} aria-hidden className="inline-block whitespace-pre">
+              {" "}
             </span>
-          </span>
-        ),
-      )}
+          ) : (
+            <span key={i} className="inline-block overflow-hidden align-bottom">
+              <span data-char className="inline-block">
+                {c}
+              </span>
+            </span>
+          ),
+        )}
+      </span>
     </>
   );
 }

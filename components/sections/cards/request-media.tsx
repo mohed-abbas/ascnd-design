@@ -131,8 +131,8 @@ function SpinnerDots() {
 /**
  * Card2 "request" media (Figma start 140:13791 → expanded 220:176 → send 343:171).
  *
- * A looping "write a request" beat: the top pill expands into the "New Landing
- * Page" brief card, the brief types out under a blinking caret, then a pointer
+ * A looping "write a request" beat: the top pill expands into the "new landing
+ * page" brief card, the brief types out under a blinking caret, then a pointer
  * drifts in and clicks the send button — it glows (gold→green aura), a loader
  * spins, resolves to a tick, and the row compacts back into its pill as the
  * queue glides up.
@@ -355,11 +355,11 @@ export default function RequestMedia() {
               </span>
             </div>
 
-            {/* expanded: "New Landing Page" brief */}
+            {/* expanded: "new landing page" brief */}
             <div ref={expandedRef} className="absolute inset-0">
               <div className="absolute left-[18px] right-[16px] top-[11px] flex items-center justify-between">
                 <span className="whitespace-nowrap font-product text-[20px] leading-none text-white">
-                  New Landing Page
+                  {ACTIVE_REQUEST.task}
                 </span>
                 <span className="whitespace-nowrap rounded-[31px] bg-white px-[9.578px] py-[4.789px] text-[10px] leading-[1.5] text-[#263138]">
                   {ACTIVE_REQUEST.tag}
