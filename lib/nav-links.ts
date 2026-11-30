@@ -63,12 +63,13 @@ export const NAV_LINKS: NavLink[] = [
  *
  * A profile that doesn't exist yet is `null`, and both rows drop it, so a
  * missing handle hides the icon instead of linking to a platform's homepage.
- * `instagram` is null until the ascnd account is live — set it to the profile
- * URL then and both rows pick it up.
+ * `instagram` points at co-founder Hamail's profile for now, until an
+ * ascnd-branded account exists — swap the URL then. (The share-link tracking
+ * parameter Instagram adds is deliberately left off.)
  */
 export const SOCIAL_URLS: { x: string | null; instagram: string | null } = {
   x: "https://x.com/ascnddd",
-  instagram: null,
+  instagram: "https://www.instagram.com/hamaaiil",
 };
 
 /** Narrows a social row to the entries that have a real destination. */
