@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import TestimonialRocks from "./testimonial-rocks";
 import TestimonialsDrift from "./testimonials-drift";
 import TestimonialsQuoteReveal from "./testimonials-quote-reveal";
-import { TESTIMONIALS, UNITS } from "./testimonials-data";
+import { citeText, TESTIMONIALS, UNITS } from "./testimonials-data";
 
 /**
  * Testimonials (Figma node 482:418). A single centred pull-quote floating in
@@ -28,7 +28,7 @@ import { TESTIMONIALS, UNITS } from "./testimonials-data";
  * in the canvas share one source of truth.
  */
 export default function Testimonials() {
-  const { quote } = TESTIMONIALS[0];
+  const { quote, author } = TESTIMONIALS[0];
 
   return (
     <section
@@ -103,18 +103,29 @@ export default function Testimonials() {
             49px mixed-font heading treatment as the sibling sections; below md it
             decouples from the group and centres in the viewport at the fluid
             token size (the group scale would shrink it to ~14px — unreadable). */}
-        <div className="absolute left-[120px] top-[244px] w-[1000px] text-center max-md:left-0 max-md:right-0 max-md:top-1/2 max-md:w-auto max-md:-translate-y-1/2 max-md:px-6">
-          <p
-            data-testimonials-quote
-            className="relative z-10 text-display font-light leading-[1.1] tracking-[-0.03em] text-white [word-break:break-word]"
+        {/* figure / blockquote / figcaption: the quote and WHO said it travel
+            together, for screen readers as well as on screen. The cycling
+            driver swaps both (testimonials-quote-reveal.tsx). */}
+        <figure className="absolute left-[120px] top-[244px] m-0 w-[1000px] text-center max-md:left-0 max-md:right-0 max-md:top-1/2 max-md:w-auto max-md:-translate-y-1/2 max-md:px-6">
+          <blockquote className="m-0">
+            <p
+              data-testimonials-quote
+              className="relative z-10 text-display font-light leading-[1.1] tracking-[-0.03em] text-white [word-break:break-word]"
+            >
+              {quote.map((seg, i) => (
+                <span key={i} className={seg.serif ? "font-instrument" : undefined}>
+                  {seg.text}
+                </span>
+              ))}
+            </p>
+          </blockquote>
+          <figcaption
+            data-testimonials-cite
+            className="relative z-10 mt-[28px] text-body font-light leading-normal tracking-[0.02em] text-white/80 max-md:mt-[20px]"
           >
-            {quote.map((seg, i) => (
-              <span key={i} className={seg.serif ? "font-instrument" : undefined}>
-                {seg.text}
-              </span>
-            ))}
-          </p>
-        </div>
+            {citeText(author)}
+          </figcaption>
+        </figure>
       </div>
 
       <TestimonialsDrift />

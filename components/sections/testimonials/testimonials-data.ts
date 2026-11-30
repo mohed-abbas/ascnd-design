@@ -130,83 +130,86 @@ export type QuoteSegment = {
   serif?: boolean;
 };
 
+export type TestimonialAuthor = {
+  /** As the client gives it — names keep their own casing. */
+  name: string;
+  /** Lowercase, in the site's voice ("founder"). */
+  role: string;
+  /** Company names keep their own casing. */
+  company: string;
+};
+
 export type Testimonial = {
   id: string;
   quote: QuoteSegment[];
+  /** Required: an unattributed quote reads as invented (Awwwards review B5),
+   *  so the type won't accept one. */
+  author: TestimonialAuthor;
 };
 
-/** Seconds each quote holds before cycling to the next (quote-reveal driver). */
-export const QUOTE_CYCLE_SECS = 4;
+/** Seconds each quote holds before cycling to the next (quote-reveal driver).
+ *  6s rather than 4s: the attributed quotes run to two lines plus a name line. */
+export const QUOTE_CYCLE_SECS = 6;
 
 /**
- * The rotating pull-quotes. SSR renders [0]; the quote-reveal driver then
- * cycles through the rest every QUOTE_CYCLE_SECS with the shared word-by-word
- * blur-rise. Varied lengths on purpose (one-liners to three-liners) so the
- * rotation doesn't read as a template.
+ * The rotating pull-quotes — real clients, named with their consent, the
+ * quotes shortened from what they wrote (essence kept, nothing added). SSR
+ * renders [0]; the quote-reveal driver then cycles through the rest every
+ * QUOTE_CYCLE_SECS with the shared word-by-word blur-rise. Each keeps ONE
+ * serif accent run, like the sibling headings.
+ *
+ * The previous eight were unattributed placeholders, and three described
+ * subscription mechanics (pausing, weekly turnarounds) — removed 2026-11-30.
  */
 export const TESTIMONIALS: Testimonial[] = [
   {
-    id: "already-raised",
+    id: "recruitpilot",
     quote: [
-      { text: "“they made us look like a company that " },
-      { text: "already raised", serif: true },
-      { text: ", three weeks before we pitched.”" },
+      { text: "“we tried three other developers first. they were the ones who " },
+      { text: "got our ui", serif: true },
+      { text: ", and the landing page came back polished.”" },
     ],
+    author: { name: "Chris", role: "founder", company: "RecruitPilot" },
   },
   {
-    id: "investors-asked",
+    id: "crypto-scratchers",
     quote: [
-      { text: "“our investors asked who did the rebrand. " },
-      { text: "twice", serif: true },
-      { text: ".”" },
+      { text: "“creative, on time, and talking to us before we had to ask. an " },
+      { text: "absolute pleasure", serif: true },
+      { text: " to work with.”" },
     ],
+    author: { name: "Eric", role: "founder", company: "Crypto Scratchers" },
   },
   {
-    id: "stopped-explaining",
+    id: "morningstar",
     quote: [
-      { text: "“we stopped explaining the product in meetings, the new site " },
-      { text: "does it for us", serif: true },
-      { text: ", better than we ever did.”" },
+      { text: "“i sent them a design file and they made it " },
+      { text: "better", serif: true },
+      { text: ". quick on every change, and full of ideas of their own.”" },
     ],
+    author: { name: "Xiao Chen", role: "founder", company: "MorningStar Dance Academy" },
   },
   {
-    id: "first-draft",
+    id: "nfsimplified",
     quote: [
-      { text: "“the first draft looked better than what our old agency shipped after " },
-      { text: "six weeks", serif: true },
-      { text: " and three kickoff calls.”" },
+      { text: "“clean, on-brand designs, great communication, and delivered " },
+      { text: "ahead of schedule", serif: true },
+      { text: ". we’d work with them again.”" },
     ],
+    author: { name: "Kavita", role: "founder", company: "NFSimplified" },
   },
   {
-    id: "design-on-tap",
+    id: "perspectivepma",
     quote: [
-      { text: "“it’s design " },
-      { text: "on tap", serif: true },
-      { text: ". we open the tap, things ship.”" },
+      { text: "“they designed and built our agency site: professional, but " },
+      { text: "unmistakably us", serif: true },
+      { text: ". great from the first brainstorm to launch.”" },
     ],
-  },
-  {
-    id: "same-week",
-    quote: [
-      { text: "“same-week turnarounds, every single week. i still don’t know " },
-      { text: "how they do it", serif: true },
-      { text: ".”" },
-    ],
-  },
-  {
-    id: "paused-came-back",
-    quote: [
-      { text: "“we paused over the summer, came back in september, and it felt like they’d " },
-      { text: "never left", serif: true },
-      { text: ". zero friction, zero re-onboarding.”" },
-    ],
-  },
-  {
-    id: "conversion-doubled",
-    quote: [
-      { text: "“conversion " },
-      { text: "doubled", serif: true },
-      { text: " the week the new landing page went live.”" },
-    ],
+    author: { name: "David", role: "founder", company: "PerspectivePMA" },
   },
 ];
+
+/** The attribution line, shared by the SSR markup and the cycling driver. */
+export function citeText(a: TestimonialAuthor): string {
+  return `${a.name} · ${a.role}, ${a.company}`;
+}
