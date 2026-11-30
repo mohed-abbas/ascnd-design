@@ -1,5 +1,5 @@
 /**
- * ascnd wordmark — the brand name set in Product Sans Medium. Figma node
+ * ascnd wordmark — the brand name set in Outfit Medium. Figma node
  * 77:174 (lockup) / the hero's top-center mark.
  *
  * The full brand lockup pairs this with the chevron mark (see logo.tsx); in the

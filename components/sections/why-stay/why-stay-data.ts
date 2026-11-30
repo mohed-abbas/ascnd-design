@@ -5,7 +5,7 @@
  *
  * The reel is a vertical stack of these phrases; only the one framed by the glass
  * pill reads bright (a magnified "lens" copy sits over it). REEL_STEP is the
- * centre-to-centre distance between consecutive phrases: the Product Sans line box
+ * centre-to-centre distance between consecutive phrases: the Outfit line box
  * (~91px at 95px/0.961) plus the design's 27px gap (Figma 302:1452).
  */
 export const PHRASES = [

@@ -90,7 +90,7 @@ export default function WordmarkTexture() {
     let running = false;
 
     /* baseFrequency and scale are in CSS pixels, but the wordmark is fluid
-       (38.574cqw). Left alone the noise would keep a fixed 35px grain while the
+       (38.229cqw). Left alone the noise would keep a fixed 35px grain while the
        letters shrank, so the texture would read coarser and coarser below the
        1197px cap. Rescale both by the same ratio so the effect is the design's
        at every width. */

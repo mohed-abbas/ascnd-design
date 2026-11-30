@@ -28,7 +28,7 @@
  *     tabs and the scene share the filter state.
  *
  *   • The HEADING (Figma 424:487 — the house 49px mixed-font display: "stuff
- *     we've " in Product Sans Light + "shipped" in Instrument Serif) is NOT a
+ *     we've " in Outfit Light + "shipped" in Instrument Serif) is NOT a
  *     DOM element here. It's drawn by the engine at the globe's core, spliced
  *     into the painter's sort (config.coreLabel → cloud-canvas-engine.ts
  *     render()), so far tiles pass behind it and near tiles pass IN FRONT.

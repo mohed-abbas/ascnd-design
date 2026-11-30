@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
@@ -10,17 +12,24 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
  * the day palette's real gradient stops (lib/theme/palette.ts PALETTES.day.sky
  * / globals.css --sky-*). Change the site's words or sky and the card follows.
  *
- * FONT: deliberately the renderer's default sans, NOT Product Sans. satori (what
- * ImageResponse renders with) supports ttf/otf/woff only, and the site's Product
- * Sans is woff2 — see app/fonts/. Drop a .ttf/.otf copy in and pass it via the
- * `fonts` option to put the real typeface on the card.
+ * FONT: Outfit, the site's typeface. satori (what ImageResponse renders with)
+ * reads ttf/otf/woff only, not the woff2 next/font serves, so app/fonts/ holds
+ * static TTF instances of Outfit at the two weights the card uses (500, 700),
+ * cut from the same variable font (SIL OFL).
+ *
+ * The designed card (Higgsfield sky art behind this text) is still to come —
+ * Awwwards review S6.
  */
+
+const outfitMedium = readFile(join(process.cwd(), "app/fonts/Outfit-500.ttf"));
+const outfitBold = readFile(join(process.cwd(), "app/fonts/Outfit-700.ttf"));
 
 export const alt = `${SITE_NAME} - ${SITE_TAGLINE}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const [medium, bold] = await Promise.all([outfitMedium, outfitBold]);
   return new ImageResponse(
     (
       <div
@@ -35,6 +44,8 @@ export default function OpengraphImage() {
           backgroundImage:
             "linear-gradient(180deg, #4a9dff 0%, #62abff 55%, #9cc9ff 100%)",
           color: "#ffffff",
+          fontFamily: "Outfit",
+          fontWeight: 500,
         }}
       >
         <div
@@ -72,6 +83,12 @@ export default function OpengraphImage() {
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: [
+        { name: "Outfit", data: medium, style: "normal", weight: 500 },
+        { name: "Outfit", data: bold, style: "normal", weight: 700 },
+      ],
+    },
   );
 }

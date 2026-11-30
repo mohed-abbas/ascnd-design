@@ -72,8 +72,10 @@ const IntroScene = dynamic(() => import("./intro-scene"), { ssr: false });
 
 const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-// Glass "ascnd" width ≈ 2.55 × Text3D `size` (advances + the -0.03em tracking).
-const WIDTH_PER_SIZE = 2.55;
+// Glass "ascnd" width ≈ 2.51 × Text3D `size` (advances + the letterSpacing).
+// Was 2.55 for Product Sans Medium (advance sum 2.671em); Outfit Medium's is
+// 2.628em, so the same glyph box is ~1.6% narrower (2026-11-30).
+const WIDTH_PER_SIZE = 2.51;
 const NAVBAR_FONT_PX = 38; // matches the DOM <Wordmark> (text-[38px]) dock target
 const WELCOME_LIFT = 52; // glyph sits 52px above the hero middle (Figma 200:203)
 const WELCOME_NUDGE_X = -4.91;

@@ -12,7 +12,7 @@ import CalEmbed from "./cal-embed";
  *
  * Layout (content group 746:4592, 900px, gap-40):
  *   • Heading (746:4548, 49px / −0.03em / 1.1 leading): "not sure which fits? "
- *     in Product Sans Light + "talk to us." in Instrument Serif — the same
+ *     in Outfit Light + "talk to us." in Instrument Serif — the same
  *     italic-feel accent the other section heads use.
  *   • Subhead (746:4549, 16px / +0.02em): the short-intro-call line.
  *   • Calendar box (746:4550, 563px tall): a dashed-edge glass frame —

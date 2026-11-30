@@ -260,7 +260,7 @@ export default function HeroReveal() {
     };
 
     // Defer until web fonts are ready: SplitText must measure line breaks with
-    // the real Product Sans, or the masked lines reflow (mis-clip) on font swap.
+    // the real Outfit, or the masked lines reflow (mis-clip) on font swap.
     // Everything stays hidden via `.reveal-armed` until then, so there's no
     // visual cost to waiting.
     const start = () => {

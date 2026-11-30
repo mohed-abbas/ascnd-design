@@ -199,7 +199,7 @@ export default function TestimonialsQuoteReveal() {
     };
 
     // Defer until fonts are ready so SplitText measures the real glyph metrics
-    // (Product Sans + Instrument Serif) — otherwise words mis-measure on swap.
+    // (Outfit + Instrument Serif) — otherwise words mis-measure on swap.
     if (!document.fonts || document.fonts.status === "loaded") build();
     else document.fonts.ready.then(build);
 

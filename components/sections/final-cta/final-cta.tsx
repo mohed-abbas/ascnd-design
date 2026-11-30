@@ -14,7 +14,7 @@ import FinalCtaReveal from "./final-cta-reveal";
  *
  * Layout: a viewport-centred column —
  *   • Heading (504:501, 49px / −1.47px tracking / 1.1 leading): "let's get you
- *     off the " in Product Sans Light + "ground" in Instrument Serif — the same
+ *     off the " in Outfit Light + "ground" in Instrument Serif — the same
  *     italic-feel accent the other sections use.
  *   • Button row (510:520, gap-16px): both are the site's shared <Button>
  *     (components/ui/button.tsx) — "choose a plan" is `solid` (white-gradient
@@ -57,7 +57,7 @@ export default function FinalCta() {
         {/* Word-by-word blur reveal on the heading (see final-cta-reveal.tsx). */}
         <FinalCtaReveal />
 
-        {/* Heading (504:501) — Product Sans Light with an Instrument Serif
+        {/* Heading (504:501) — Outfit Light with an Instrument Serif
             "ground". Fluid `text-display` token + em tracking (−0.03em == the
             design's −1.47px @ 49px, unchanged on desktop). Single-lined on
             desktop; wraps within the gutter below md. */}

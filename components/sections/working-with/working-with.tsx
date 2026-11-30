@@ -13,9 +13,9 @@
  * Layout (Figma frame 423:464, 726×214 at frame centre): a centred column,
  * `gap-48px`, text-centre —
  *   • Headline (423:465, 49px / −1.47px tracking / 1.1 leading): "who you're "
- *     and " with" in Product Sans Light (font-light), "working" in Instrument
+ *     and " with" in Outfit Light (font-light), "working" in Instrument
  *     Serif (font-instrument) — the same italic-feel accent the hero uses.
- *   • Paragraph (423:466, 25px / 1.1 leading, Product Sans Regular): the first
+ *   • Paragraph (423:466, 25px / 1.1 leading, Outfit Regular): the first
  *     sentence is full white; the remainder drops to white/60, exactly as the
  *     design fades the supporting copy.
  *
@@ -52,7 +52,7 @@ export default function WorkingWith() {
           section's flex so its height drives the section (no absolute centring
           in a forced-full-height parent). */}
       <div className="flex w-[726px] flex-col items-center gap-[48px] text-center text-white max-md:w-full max-md:gap-[32px] max-md:px-6">
-        {/* Headline — Product Sans Light with an Instrument Serif "working".
+        {/* Headline — Outfit Light with an Instrument Serif "working".
             Each word is an inline-block span so it can rise/blur independently;
             the serif word carries data-ww-serif for its distinct settle+glow. */}
         <p

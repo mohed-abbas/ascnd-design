@@ -4,7 +4,7 @@
  * A second full-viewport supersize statement, IDENTICAL in format and animation
  * to the hero tagline (components/sections/tagline) — only the copy and line
  * count differ. Same 230.919px glyphs (15.27vw off the 1512 frame), −6.9276px
- * tracking (−0.03em), 0.961 leading, 0.43vw resting blur, Product Sans Bold (the
+ * tracking (−0.03em), 0.961 leading, 0.43vw resting blur, Outfit Bold (the
  * heaviest weight the app self-hosts; the design's "Black" isn't in app/fonts).
  * Renders transparent over the shared fixed <Background/>, like every section.
  *
@@ -22,6 +22,9 @@
  */
 import { Fragment } from "react";
 import TaglineReveal from "@/components/sections/tagline/tagline-reveal";
+
+/** Horizontal room each per-letter clip gets for overhanging ink. */
+const OVERHANG = "0.08em";
 
 // Desktop lines (as the Figma wraps them). `breakBefore` is a char index at
 // which a MOBILE-ONLY line break is injected (and the space just before it
@@ -88,19 +91,27 @@ export default function Costs() {
                       className={`inline-block overflow-hidden align-bottom${
                         hideOnMobile ? " max-md:hidden" : ""
                       }`}
-                      style={{ marginBottom: "-0.22em" }}
+                      // Side room for glyphs whose ink overhangs their advance
+                      // (Outfit Bold's "e" at -0.03em tracking lost its right
+                      // edge to this clip). Padding widens the clip, the equal
+                      // negative margin cancels it, so letter positions hold.
+                      style={{ marginBottom: "-0.22em", paddingInline: OVERHANG, marginInline: `-${OVERHANG}` }}
                     >
                       <span
                         data-tchar
                         data-si={idx}
                         className="relative inline-block will-change-transform"
-                        style={{ paddingBottom: "0.22em" }}
+                        style={{ paddingBottom: "0.22em", paddingInline: OVERHANG, marginInline: `-${OVERHANG}` }}
                       >
                         <span className="text-white/25">{glyph}</span>
                         <span
                           aria-hidden
                           data-tfill
                           className="absolute inset-0 text-white"
+                          // Same inset as the mover's padding, so the bright
+                          // clone sits exactly over the dim glyph and its mask
+                          // box covers the overhang too.
+                          style={{ paddingInline: OVERHANG }}
                         >
                           {glyph}
                         </span>

@@ -7,8 +7,8 @@
  * The design fades both ends of the row with an alpha mask (exported as a PNG
  * in Figma) — here it's reproduced with an equivalent CSS linear-gradient mask,
  * so there's no asset to ship; it doubles as the marquee's edge feather, hiding
- * wordmarks as they enter/leave. Aeonik Bold (proprietary) falls back to
- * Product Sans Bold, matching how the other proprietary fonts are handled.
+ * wordmarks as they enter/leave. The Figma names are set in Aeonik Bold
+ * (proprietary, not licensed here), so they render in the site's Outfit Bold.
  *
  * Markup is a single brand "group" inside a `[data-logos-track]`; the marquee
  * orchestrator (logos-marquee.tsx) clones the group to fill the viewport and

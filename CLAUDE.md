@@ -48,7 +48,7 @@ app/                          # routing ONLY — keep this thin
   robots.ts  sitemap.ts       # generated from lib/site.ts
   opengraph-image.tsx         # share card, drawn with next/og
   globals.css  favicon.ico
-  fonts/                      # self-hosted Product Sans (next/font/local)
+  fonts/                      # Outfit TTF instances for the OG card (satori can't read woff2)
 components/
   background/                 # fixed sky: background, cloud-layer, cloud-canvas
   providers/                  # lenis-provider (global smooth-scroll)
@@ -105,12 +105,12 @@ A vendored file that can't satisfy these as-is gets **forked deliberately** (sho
 
 ## Fonts
 
-**Product Sans is the global default font.** Wiring spans two files:
+**Outfit is the global default font** (SIL OFL; it replaced the unlicensed Product Sans on 2026-11-30). Wiring spans two files:
 
-- `layout.tsx` loads fonts via `next/font`: Product Sans self-hosted with `next/font/local` from `app/fonts/*.ttf` (→ `--font-product-sans`), Instrument Serif and Geist Mono from `next/font/google`. Each font's `.variable` class is applied to `<html>`.
-- `globals.css` (`@theme inline`) maps those to tokens: `--font-sans` and the `--font-product` alias both resolve to Product Sans; `body` uses `var(--font-sans)`, so everything inherits Product Sans without an explicit class. `font-instrument` → Instrument Serif (the italic-feel hero accent); `font-mono` → Geist Mono.
+- `layout.tsx` loads all three via `next/font/google`: Outfit (variable, → `--font-outfit`), Instrument Serif and Geist Mono. Each font's `.variable` class is applied to `<html>`.
+- `globals.css` (`@theme inline`) maps those to tokens: `--font-sans` and the `--font-product` alias both resolve to Outfit (the `font-product` name is historical — kept so components didn't change); `body` uses `var(--font-sans)`, so everything inherits Outfit without an explicit class. `font-instrument` → Instrument Serif (the italic-feel hero accent); `font-mono` → Geist Mono.
+- Two non-CSS copies of Outfit exist and must change with it: `public/fonts/outfit-medium.typeface.json` (the 3D intro wordmark's glyphs — subset to "ascnd", generated with fontTools from the variable font at wght 500) and `app/fonts/Outfit-{500,700}.ttf` (the OG card).
 
-Note: Product Sans is Google's proprietary corporate typeface — a licensing consideration, flagged in the source comments.
 
 ## Config notes
 

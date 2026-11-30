@@ -17,7 +17,7 @@ import { FAQS, type Faq as FaqItem } from "./faq-data";
  *
  * Layout (content group 526:412, 1128px, viewport-centred):
  *   • Heading (526:413, 49px / −1.47px tracking / 1.1 leading): "questions,
- *     answered " in Product Sans Light + "straight" in Instrument Serif — the
+ *     answered " in Outfit Light + "straight" in Instrument Serif — the
  *     same italic-feel accent the other sections use.
  *   • Pill stack (526:414, gap-15px): each pill (526:415) is 61px tall when
  *     collapsed — a glass card (rounded-20, 1.5px white edge, black 10→5
@@ -62,7 +62,7 @@ export default function Faq({ faqs = FAQS }: { faqs?: readonly FaqItem[] }) {
         {/* Word-by-word blur reveal on the heading (see faq-reveal.tsx). */}
         <FaqReveal />
 
-        {/* Heading (526:413) — Product Sans Light with an Instrument Serif
+        {/* Heading (526:413) — Outfit Light with an Instrument Serif
             "straight". */}
         <h2
           data-faq-head

@@ -29,7 +29,7 @@ const SPAN = 8;
  * "who you're working with" scroll motion (Figma node 423:412). Two independent
  * pieces:
  *
- *  HEADLINE (one-shot on enter) — the Product Sans words rise, fade and clear
+ *  HEADLINE (one-shot on enter) — the Outfit words rise, fade and clear
  *  from a soft blur, staggered; the Instrument Serif "working" is excluded and
  *  lands a beat later with a longer settle + a lingering white glow, so the
  *  mixed-font word is the focal moment.
@@ -63,7 +63,7 @@ export default function WorkingWithReveal() {
     const fill = section.querySelector<HTMLElement>("[data-ww-fill]");
     if (!words.length) return;
 
-    // The Product Sans words minus the serif "working" (its own beat).
+    // The Outfit words minus the serif "working" (its own beat).
     const plainWords = words.filter((w) => w !== serif);
 
     let ctx: gsap.Context | undefined;
@@ -164,7 +164,7 @@ export default function WorkingWithReveal() {
     };
 
     // Defer until fonts are ready so SplitText measures the real glyph metrics
-    // (Instrument Serif + Product Sans) — otherwise chars mis-measure on swap.
+    // (Instrument Serif + Outfit) — otherwise chars mis-measure on swap.
     if (!document.fonts || document.fonts.status === "loaded") build();
     else document.fonts.ready.then(build);
 

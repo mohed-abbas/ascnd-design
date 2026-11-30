@@ -4,7 +4,7 @@ import Button from "@/components/ui/button";
 
 /**
  * "Hero Text" — Figma node 103:22.
- * Headline (Product Sans Light, with an Instrument Serif "hiring" accent),
+ * Headline (Outfit Light, with an Instrument Serif "hiring" accent),
  * subtext, and the two CTAs. Stacked, centered, gap 23px.
  */
 export default function HeroText() {

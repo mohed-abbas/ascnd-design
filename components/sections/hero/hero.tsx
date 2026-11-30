@@ -69,7 +69,7 @@ export default function Hero() {
       <Intro />
 
       {/* ascnd wordmark (node 77:174): top-center brand mark, glyph top ~55px
-          of the 982-tall hero, ~36px Product Sans Medium. Sits above the
+          of the 982-tall hero, ~36px Outfit Medium. Sits above the
           collage on plain sky. `data-wordmark-slot` is the intro's dock target. */}
       <div
         data-wordmark-slot

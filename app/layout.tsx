@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Geist_Mono, Instrument_Serif } from "next/font/google";
-import localFont from "next/font/local";
+import { Geist_Mono, Instrument_Serif, Outfit } from "next/font/google";
 import { preload } from "react-dom";
 import "./globals.css";
 import Background from "@/components/background/background";
@@ -31,17 +30,15 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-// Product Sans (proprietary) — self-hosted from app/fonts/. Exposes
-// --font-product-sans, consumed by --font-product in globals.css.
-const productSans = localFont({
-  variable: "--font-product-sans",
+// Outfit (SIL Open Font License) — the brand sans, replacing the unlicensed
+// Product Sans (Awwwards review B4). A variable font, so the 300/400/500/700
+// the site uses all come from one file; next/font self-hosts it at build time.
+// Exposes --font-outfit, consumed by --font-product in globals.css (the token
+// name is kept so the ~30 components using `font-product` don't change).
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
   display: "swap",
-  src: [
-    { path: "./fonts/ProductSans-Light.woff2", weight: "300", style: "normal" },
-    { path: "./fonts/ProductSans-Regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/ProductSans-Medium.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/ProductSans-Bold.woff2", weight: "700", style: "normal" },
-  ],
 });
 
 /**
@@ -125,7 +122,7 @@ export default function RootLayout({
   // and still lands in the SSR <head> where the preload scanner sees it. The
   // `media` gates are unchanged — the reasoning for each is in the comments
   // where the tags used to be, in the body below.
-  preload("/fonts/product-sans-medium.typeface.json", {
+  preload("/fonts/outfit-medium.typeface.json", {
     as: "fetch",
     crossOrigin: "anonymous",
     media: DESKTOP_MOTION_OK,
@@ -143,7 +140,7 @@ export default function RootLayout({
       lang="en"
       data-rock-treatment={DEFAULT_ROCK_TREATMENT}
       suppressHydrationWarning
-      className={`${geistMono.variable} ${productSans.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${geistMono.variable} ${outfit.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         {/* Warm the WebGL intro's Text3D font during HTML parse so it isn't a

@@ -68,7 +68,7 @@ export function LegalPage({
       <Navbar />
 
       {/* Top-center brand mark, matching /pricing's placement (glyph top 40px,
-          ~38px Product Sans). ABSOLUTE, so it takes no space in flow — which is
+          ~38px Outfit). ABSOLUTE, so it takes no space in flow — which is
           what the section's top padding below has to account for. No
           `data-wordmark-slot`: the WebGL welcome intro only ever docks on the
           homepage hero. */}

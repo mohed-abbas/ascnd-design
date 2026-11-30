@@ -257,7 +257,7 @@ export default function ReceiveMedia() {
               <span className="sr-only">{DELIVERED}</span>
               <span aria-hidden>
                 {DELIVERED.split("").map((c, i) => (
-                  <span key={i} className="inline-block overflow-hidden align-bottom">
+                  <span key={i} className="-mx-[0.08em] inline-block overflow-hidden px-[0.08em] align-bottom">
                     <span data-char className="inline-block">
                       {c}
                     </span>

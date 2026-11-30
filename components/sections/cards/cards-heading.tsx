@@ -16,7 +16,7 @@ const REDUCE_MOTION = "(prefers-reduced-motion: reduce)";
 
 /**
  * Cards section heading (Figma 302:1446) — "ground to launch in days" with the
- * Instrument Serif "launch" accent, Product Sans Light. It blur-reveals word by
+ * Instrument Serif "launch" accent, Outfit Light. It blur-reveals word by
  * word (SplitText words: each word rises a touch, fades in, and clears from a
  * soft blur to crisp) when the section scrolls into view.
  *
@@ -64,7 +64,7 @@ export default function CardsHeading() {
     };
 
     // Defer until fonts are ready so SplitText measures the real glyph metrics
-    // (Product Sans + Instrument Serif) — otherwise the masks mis-clip on swap.
+    // (Outfit + Instrument Serif) — otherwise the masks mis-clip on swap.
     if (!document.fonts || document.fonts.status === "loaded") build();
     else document.fonts.ready.then(build);
 

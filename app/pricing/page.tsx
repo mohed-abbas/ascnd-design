@@ -67,7 +67,7 @@ export default function PricingPage() {
       <Navbar />
 
       {/* ascnd wordmark — top-center brand mark over the plain sky, matching the
-          hero's placement (glyph top ~40px, ~38px Product Sans Medium). Absolute
+          hero's placement (glyph top ~40px, ~38px Outfit Medium). Absolute
           to the page top (scrolls away with content). Masked slide-up reveal via
           [data-reveal], driven by ChromeReveal. Links home (cross-route here, so
           AnchorLink hands off to next/link — the shared fixed sky/cloud canvas
