@@ -13,6 +13,8 @@
  *   • root layout  → siteGraph(): Organization + WebSite, on every route
  *   • homepage     → serviceNode() + faqPage(FAQS, "/")
  *   • /pricing     → serviceNode() + faqPage(PRICING_FAQS, "/pricing")
+ *   • /services/*  → servicePageNode() + faqPage(page faqs, path)
+ *   • /compare/*   → articleNode() + faqPage(page faqs, path)
  *
  * Validate after any change: https://search.google.com/test/rich-results and
  * https://validator.schema.org/ (paste the page URL or the rendered HTML).
@@ -89,6 +91,27 @@ export function siteGraph(): JsonLdNode[] {
   ];
 }
 
+/** The monthly subscription as an Offer — shared by the site-wide Service and
+ *  the per-service pages (every service is delivered through it). */
+function subscriptionOffer(): JsonLdNode {
+  return {
+    "@type": "Offer",
+    name: "subscription",
+    description:
+      "your ongoing design and front-end team. unlimited requests and revisions, one request at a time, pause or cancel anytime.",
+    url: `${SITE_URL}/pricing`,
+    price: PRICES.subscriptionMonthly,
+    priceCurrency: PRICES.currency,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: PRICES.subscriptionMonthly,
+      priceCurrency: PRICES.currency,
+      unitCode: "MON",
+      unitText: "month",
+    },
+  };
+}
+
 /** The service and its two plans as Offers. Prices come from PRICES — the same
  *  numbers the pricing cards render. */
 export function serviceNode(): JsonLdNode {
@@ -102,22 +125,7 @@ export function serviceNode(): JsonLdNode {
     areaServed: "Worldwide",
     url: `${SITE_URL}/pricing`,
     offers: [
-      {
-        "@type": "Offer",
-        name: "subscription",
-        description:
-          "your ongoing design and front-end team. unlimited requests and revisions, one request at a time, pause or cancel anytime.",
-        url: `${SITE_URL}/pricing`,
-        price: PRICES.subscriptionMonthly,
-        priceCurrency: PRICES.currency,
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: PRICES.subscriptionMonthly,
-          priceCurrency: PRICES.currency,
-          unitCode: "MON",
-          unitText: "month",
-        },
-      },
+      subscriptionOffer(),
       {
         "@type": "Offer",
         name: "fixed sprint",
@@ -153,5 +161,68 @@ export function faqPage(
       name: question,
       acceptedAnswer: { "@type": "Answer", text: answer },
     })),
+  };
+}
+
+/**
+ * One service page (/services/[slug]): a Service of its own, offered by the
+ * Organization through the subscription. `isRelatedTo` ties it back to the
+ * site-wide subscription Service so the two read as one offering.
+ */
+export function servicePageNode({
+  path,
+  name,
+  serviceType,
+  description,
+}: {
+  path: string;
+  name: string;
+  serviceType: string;
+  description: string;
+}): JsonLdNode {
+  return {
+    "@type": "Service",
+    "@id": `${SITE_URL}${path}#service`,
+    name,
+    serviceType,
+    description,
+    url: `${SITE_URL}${path}`,
+    provider: { "@id": ORG_ID },
+    areaServed: "Worldwide",
+    isRelatedTo: { "@id": SERVICE_ID },
+    offers: subscriptionOffer(),
+  };
+}
+
+/**
+ * An editorial page (/compare/*) as an Article written and published by the
+ * Organization. Dates are ISO days; bump `dateModified` when the copy changes.
+ */
+export function articleNode({
+  path,
+  headline,
+  description,
+  datePublished,
+  dateModified,
+}: {
+  path: string;
+  headline: string;
+  description: string;
+  datePublished: string;
+  dateModified: string;
+}): JsonLdNode {
+  return {
+    "@type": "Article",
+    "@id": `${SITE_URL}${path}#article`,
+    headline,
+    description,
+    url: `${SITE_URL}${path}`,
+    mainEntityOfPage: `${SITE_URL}${path}`,
+    inLanguage: "en",
+    datePublished,
+    dateModified,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": WEBSITE_ID },
   };
 }

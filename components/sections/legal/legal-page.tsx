@@ -57,6 +57,33 @@ export function LegalPage({
   children: ReactNode;
 }) {
   return (
+    <ProsePage title={title} subline={`last updated ${lastUpdated}`}>
+      {children}
+    </ProsePage>
+  );
+}
+
+/**
+ * The shell itself, shared by the legal documents (via <LegalPage/>) and the
+ * SEO content pages — /services/* and /compare/* (components/sections/content).
+ * Same chrome, same 720px prose column, same cloud binds; only the line under
+ * the title differs (a "last updated" stamp vs. a one-sentence summary).
+ *
+ * `data-legal-prose` keeps its name on the content pages too: it's the trigger
+ * the prose-route cloud scene binds to (cloud-specs.ts / static-cloud-specs.ts),
+ * so every route that uses this shell gets the same sky for free.
+ */
+export function ProsePage({
+  title,
+  subline,
+  children,
+}: {
+  title: string;
+  /** The muted line under the title. */
+  subline: ReactNode;
+  children: ReactNode;
+}) {
+  return (
     <>
       {/* Fades the navbar in + slides the wordmark up on load. Renders nothing.
           REQUIRED on every non-home route: the shared layout arms
@@ -97,7 +124,7 @@ export function LegalPage({
           </h1>
 
           <p className="mt-[14px] text-body font-light leading-normal tracking-[0.02em] text-white/70">
-            last updated {lastUpdated}
+            {subline}
           </p>
 
           {/* Same hairline the footer's utility bar draws. */}

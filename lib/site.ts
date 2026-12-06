@@ -102,6 +102,16 @@ export const ORG_PROFILES: readonly string[] = ["https://x.com/ascnddd"];
 export const SITE_ROUTES = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/pricing", priority: 0.8, changeFrequency: "monthly" },
+  // SEO content pages (components/sections/content/content-pages.ts — keep the
+  // two lists in step; the llms.txt page list reads that file).
+  {
+    path: "/compare/design-subscription-vs-agency-vs-freelancer",
+    priority: 0.6,
+    changeFrequency: "monthly",
+  },
+  { path: "/services/saas-landing-page-design", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/services/brand-identity-design", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/services/pitch-deck-design", priority: 0.6, changeFrequency: "monthly" },
   { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
   { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
   { path: "/refunds", priority: 0.2, changeFrequency: "yearly" },

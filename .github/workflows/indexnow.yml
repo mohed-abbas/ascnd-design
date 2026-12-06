@@ -15,7 +15,7 @@
 # that file AND change KEY here in the same commit.
 #
 # It submits every URL in the live sitemap. IndexNow prefers "only what
-# changed", but at five URLs a full list per deploy is well within its limits;
+# changed", but at a few dozen URLs a full list per deploy is well within its limits;
 # revisit if the sitemap grows into the hundreds.
 name: IndexNow
 

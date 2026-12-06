@@ -1,3 +1,4 @@
+import { PROSE_ROUTE_PREFIXES } from "./cloud-specs";
 // Re-import if the why-stay conveyor below is ever re-enabled.
 // import { WHYSTAY_PIN_EXTRA } from "@/components/sections/why-stay/why-stay-data";
 
@@ -223,5 +224,12 @@ export const STATIC_CLOUD_SCENES: Record<string, StaticCloudSpec[]> = {
 
 /** The static-cloud set for a route, falling back to the home set when unmapped. */
 export function staticCloudsForPath(pathname: string): StaticCloudSpec[] {
-  return STATIC_CLOUD_SCENES[pathname] ?? STATIC_CLOUDS;
+  const scene = STATIC_CLOUD_SCENES[pathname];
+  if (scene) return scene;
+  // The SEO content pages share the legal prose shell — same binds, same sky
+  // (PROSE_ROUTE_PREFIXES in cloud-specs.ts).
+  if (PROSE_ROUTE_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
+    return LEGAL_STATIC_CLOUDS;
+  }
+  return STATIC_CLOUDS;
 }
