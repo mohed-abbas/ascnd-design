@@ -3,6 +3,7 @@ import RockArt from "@/components/ui/rock-art";
 import AnchorLink from "@/components/ui/anchor-link";
 import BookCallLink from "@/components/ui/book-call-link";
 import { InstagramSocial, XSocial } from "@/components/ui/icons";
+import { CONTENT_PAGES } from "@/components/sections/content/content-pages";
 import { NAV_LINKS, SOCIAL_URLS, withHref } from "@/lib/nav-links";
 import FooterReveal from "./footer-reveal";
 import WordmarkTexture from "./wordmark-texture";
@@ -210,6 +211,27 @@ export default function Footer() {
             {/* Brand name corrected from the mock's "asnd." typo. */}
             <p className="text-white">ascnd. © 2026 all rights reserved</p>
           </div>
+
+          {/* Row 3 — NOT IN THE V4 MOCK. Links to the SEO content pages
+              (components/sections/content/content-pages.ts), added so every
+              route on the site links to them: a page reached only through the
+              sitemap is one search engines treat as unimportant. Kept quieter
+              than the rows above (14px, /60) so the mock's two rows still read
+              as the footer's structure; it wraps instead of truncating. */}
+          <nav
+            aria-label="services and comparisons"
+            className="flex w-full flex-wrap items-start gap-x-[13px] gap-y-[4px] text-[14px] font-light text-white/60 max-md:justify-center max-md:gap-x-[16px]"
+          >
+            {CONTENT_PAGES.map(({ path, shortLabel }) => (
+              <AnchorLink
+                key={path}
+                href={path}
+                className="inline-block whitespace-nowrap transition-colors hover:text-white"
+              >
+                {shortLabel}
+              </AnchorLink>
+            ))}
+          </nav>
         </div>
 
         {/* Giant wordmark (746:4717) — live text sized to the Figma 1197×338
