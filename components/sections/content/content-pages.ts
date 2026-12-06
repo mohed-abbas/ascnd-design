@@ -40,6 +40,8 @@ export type ServicePage = {
   readonly slug: string;
   /** The h1, and the leaf of the <title>. */
   readonly title: string;
+  /** Short name for the footer's link row. */
+  readonly shortLabel: string;
   /** ≤ 155 characters — the meta/OG description. */
   readonly description: string;
   /** One quotable sentence under the h1: what, for whom, how, what it costs. */
@@ -58,6 +60,7 @@ const HOW_IT_WORKS =
 export const SERVICE_PAGES: readonly ServicePage[] = [
   {
     slug: "saas-landing-page-design",
+    shortLabel: "landing page design",
     title: "saas landing page design and development",
     description: `landing pages for saas startups, designed and hand-coded in next.js by one senior team. part of the ascnd subscription: ${MONTHLY}/mo, pause anytime.`,
     summary: `ascnd designs and builds landing pages for SaaS startups: designed by a senior team and shipped as real, hand-coded Next.js, on a ${MONTHLY}/month subscription you can pause anytime.`,
@@ -130,6 +133,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
   },
   {
     slug: "brand-identity-design",
+    shortLabel: "brand identity design",
     title: "brand identity design for startups",
     description: `brand identity for startups: logo, type, color and guidelines, carried into your site and product by one senior team. ${MONTHLY}/mo, pause anytime.`,
     summary: `ascnd designs brand identities for startups, from logo, type and color to guidelines, and carries them straight into your website and product, on a ${MONTHLY}/month subscription you can pause anytime.`,
@@ -196,6 +200,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
   },
   {
     slug: "pitch-deck-design",
+    shortLabel: "pitch deck design",
     title: "pitch deck design for startups",
     description: `investor pitch deck design for startup founders, by the senior team behind your brand and site. part of the ascnd subscription: ${MONTHLY}/mo.`,
     summary: `ascnd designs investor pitch decks for startup founders, on a ${MONTHLY}/month subscription that also covers your brand, website and product design, and that you can pause anytime.`,
@@ -363,17 +368,26 @@ export const COMPARE_PAGE = {
 };
 
 /**
- * Every content page, for the "related" links at the foot of each one and the
- * page list in llms.txt. Add new content pages here AND to SITE_ROUTES in
+ * Every content page, for the "related" links at the foot of each one, the
+ * footer's link row (so every route links to them) and the page list in
+ * llms.txt. Add new content pages here AND to SITE_ROUTES in
  * lib/site.ts (the sitemap).
  */
-export const CONTENT_PAGES: readonly { path: string; label: string }[] = [
+export const CONTENT_PAGES: readonly {
+  path: string;
+  /** Full name: the "related" links and llms.txt. */
+  label: string;
+  /** Short name: the footer's link row (components/sections/footer). */
+  shortLabel: string;
+}[] = [
+  ...SERVICE_PAGES.map(({ slug, title, shortLabel }) => ({
+    path: `/services/${slug}`,
+    label: title,
+    shortLabel,
+  })),
   {
     path: COMPARE_PATH,
     label: COMPARE_PAGE.title,
+    shortLabel: "subscription vs agency vs freelancer",
   },
-  ...SERVICE_PAGES.map(({ slug, title }) => ({
-    path: `/services/${slug}`,
-    label: title,
-  })),
 ];
