@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
+import { SITE_META_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 import { DEFAULT_MODE, PALETTES } from "@/lib/theme/palette";
 
 /**
@@ -17,7 +17,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${SITE_NAME} — ${SITE_TAGLINE}`,
     short_name: SITE_NAME,
-    description: SITE_DESCRIPTION,
+    description: SITE_META_DESCRIPTION,
     start_url: "/",
     display: "browser",
     background_color: sky,

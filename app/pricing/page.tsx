@@ -11,24 +11,33 @@ import PlanCompare from "@/components/sections/plan-compare/plan-compare";
 import Pricing from "@/components/sections/pricing/pricing";
 import Timeline from "@/components/sections/timeline/timeline";
 import Wordmark from "@/components/ui/wordmark";
+import JsonLd from "@/components/seo/json-ld";
+import { faqPage, serviceNode } from "@/lib/seo/structured-data";
+import { PRICES, SITE_NAME, formatPrice } from "@/lib/site";
 
-const PRICING_DESCRIPTION =
-  "two ways to work with us, same senior team either way. subscribe and pause anytime, or scope a fixed sprint.";
+const PRICING_TITLE = `pricing: design subscription from ${formatPrice(PRICES.subscriptionMonthly)}/mo`;
+
+const PRICING_DESCRIPTION = `two ways to work with us: a design and front-end subscription at ${formatPrice(PRICES.subscriptionMonthly)}/mo, pause anytime, or a fixed sprint from ${formatPrice(PRICES.sprintFrom)} for launches and rebrands.`;
 
 // `title` is just the leaf — the root layout's title.template wraps it into
-// "pricing - ascnd". Canonical/OG URLs are relative, resolved against the
-// layout's metadataBase.
+// "pricing: design subscription from $5,995/mo | ascnd". It leads with the
+// search term and the price, like the homepage title (lib/site.ts SITE_TITLE).
+// Canonical/OG URLs are relative, resolved against the layout's metadataBase.
+// openGraph/twitter replace the layout's objects wholesale (Next merges
+// metadata shallowly), so siteName/type are restated here.
 export const metadata: Metadata = {
-  title: "pricing",
+  title: PRICING_TITLE,
   description: PRICING_DESCRIPTION,
   alternates: { canonical: "/pricing" },
   openGraph: {
-    title: "pricing - ascnd",
+    type: "website",
+    siteName: SITE_NAME,
+    title: `${PRICING_TITLE} | ${SITE_NAME}`,
     description: PRICING_DESCRIPTION,
     url: "/pricing",
   },
   twitter: {
-    title: "pricing - ascnd",
+    title: `${PRICING_TITLE} | ${SITE_NAME}`,
     description: PRICING_DESCRIPTION,
   },
 };
@@ -89,7 +98,10 @@ export default function PricingPage() {
       {/* Skip-link target (layout.tsx). A marker rather than an id on <Pricing>,
           which also renders on the homepage and would duplicate the id. */}
       <div id="main" tabIndex={-1} />
-      <Pricing bookingHref="#book" />
+      {/* headingLevel="h1": the section's "simple pricing, pause anytime" is
+          this route's page heading (on the homepage it stays an h2 under the
+          hero's h1). */}
+      <Pricing bookingHref="#book" headingLevel="h1" />
 
       {/* Supersize statement ("looking cheap costs more.") — same format and
           reveal as the hero tagline, different copy (Figma 792:438). */}
@@ -114,6 +126,12 @@ export default function PricingPage() {
 
       {/* Closing footer — shared across routes. */}
       <Footer />
+
+      {/* Structured data for this route: the two plans as Offers, and the FAQ
+          above as an FAQPage (it must mirror the visible questions — Google
+          treats mismatched FAQ markup as spam). Site-wide Organization +
+          WebSite come from the root layout. */}
+      <JsonLd data={[serviceNode(), faqPage(PRICING_FAQS, "/pricing")]} />
     </>
   );
 }

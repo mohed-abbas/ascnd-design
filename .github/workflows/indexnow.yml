@@ -1,0 +1,50 @@
+# IndexNow ping after every production deploy (SEO roadmap Phase 1).
+#
+# IndexNow tells Bing — and the other engines that share it (Yandex, Seznam,
+# Naver…) — that pages changed, so they're re-crawled in hours instead of
+# whenever the crawler next drops by. Bing's index also feeds ChatGPT search
+# and Copilot, which is why this matters for AI answers too.
+#
+# Trigger: Vercel's GitHub integration posts a `deployment_status` for every
+# deployment; this only acts on a SUCCESSFUL one in the "Production"
+# environment (previews are skipped).
+#
+# Ownership proof: the key below is served at https://ascnd.design/<key>.txt
+# from public/95a2d4c8139cf0610d470e24bb76b22e.txt. The key is public by
+# design (IndexNow fetches it), so it isn't a secret. If you rotate it, rename
+# that file AND change KEY here in the same commit.
+#
+# It submits every URL in the live sitemap. IndexNow prefers "only what
+# changed", but at five URLs a full list per deploy is well within its limits;
+# revisit if the sitemap grows into the hundreds.
+name: IndexNow
+
+on:
+  deployment_status:
+
+permissions: {}
+
+jobs:
+  ping:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HOST: ascnd.design
+      KEY: 95a2d4c8139cf0610d470e24bb76b22e
+    steps:
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          set -euo pipefail
+          urls=$(curl -fsSL --retry 3 --retry-delay 10 "https://${HOST}/sitemap.xml" \
+            | grep -o '<loc>[^<]*</loc>' | sed -e 's#<loc>##' -e 's#</loc>##')
+          echo "Submitting:"; echo "$urls"
+          payload=$(printf '%s\n' "$urls" | jq -R . | jq -s \
+            --arg host "$HOST" --arg key "$KEY" \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: .}')
+          curl -fsS -o /dev/null -w 'IndexNow responded HTTP %{http_code}\n' \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data "$payload"

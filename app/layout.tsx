@@ -9,7 +9,9 @@ import SharedCanvasHost from "@/components/canvas/shared-canvas-host";
 import Cursor from "@/components/cursor/cursor";
 import { FLAGS } from "@/lib/flags";
 import { DEFAULT_MODE, PALETTES } from "@/lib/theme/palette";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { SITE_META_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import JsonLd from "@/components/seo/json-ld";
+import { siteGraph } from "@/lib/seo/structured-data";
 import CalProvider from "@/components/providers/cal-provider";
 import LenisProvider from "@/components/providers/lenis-provider";
 import QualityController from "@/components/providers/quality-controller";
@@ -47,29 +49,31 @@ const outfit = Outfit({
  * metadata field is a build error (Next metadata docs, "metadataBase").
  *
  * `title.template` means a child route sets only its own name ("pricing") and
- * gets "pricing — ascnd" for free; `title.default` covers routes that set none.
+ * gets "pricing | ascnd" for free; `title.default` covers routes that set none
+ * (the homepage). Both strings live in lib/site.ts — see SITE_TITLE there for
+ * why the homepage title leads with the search term, not the brand line.
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} - ${SITE_TAGLINE}`,
-    template: `%s - ${SITE_NAME}`,
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: SITE_DESCRIPTION,
+  description: SITE_META_DESCRIPTION,
   applicationName: SITE_NAME,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} - ${SITE_TAGLINE}`,
-    description: SITE_DESCRIPTION,
+    title: SITE_TITLE,
+    description: SITE_META_DESCRIPTION,
     url: "/",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} - ${SITE_TAGLINE}`,
-    description: SITE_DESCRIPTION,
+    title: SITE_TITLE,
+    description: SITE_META_DESCRIPTION,
   },
   robots: {
     index: true,
@@ -349,6 +353,11 @@ export default function RootLayout({
 
             One small deferred script outside LenisProvider: no ticker, loop,
             or GL cost to account for. */}
+        {/* Site-wide structured data: the Organization (founders, logo, contact,
+            sameAs profiles) and the WebSite, on every route. Per-page nodes
+            (Service + FAQPage) are rendered by the pages that show them. See
+            lib/seo/structured-data.ts. */}
+        <JsonLd data={siteGraph()} />
         <Script
           src="/a/insights.js"
           data-website-id="3c4c3f27-020b-4dac-908d-ebe9da9dc81a"

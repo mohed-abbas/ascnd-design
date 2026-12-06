@@ -12,6 +12,9 @@ import Tagline from "@/components/sections/tagline/tagline";
 import Testimonials from "@/components/sections/testimonials/testimonials";
 import WhyStay from "@/components/sections/why-stay/why-stay";
 import WorkingWith from "@/components/sections/working-with/working-with";
+import { FAQS } from "@/components/sections/faq/faq-data";
+import JsonLd from "@/components/seo/json-ld";
+import { faqPage, serviceNode } from "@/lib/seo/structured-data";
 
 export default function Home() {
     return (
@@ -80,6 +83,11 @@ export default function Home() {
           high in the band, a giant "ascnd" wordmark, and two grass-rock cutouts
           framing the bottom edges — transparent over the shared sky. */}
             <Footer />
+            {/* Structured data for this route: the plans (same prices as the
+          Pricing section above) and the homepage FAQ above as an FAQPage — it
+          must mirror the visible questions. Organization + WebSite come from
+          the root layout. See lib/seo/structured-data.ts. */}
+            <JsonLd data={[serviceNode(), faqPage(FAQS, "/")]} />
         </>
     );
 }

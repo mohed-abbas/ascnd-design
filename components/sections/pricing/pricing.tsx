@@ -6,6 +6,7 @@ import Button, { type ButtonVariant } from "@/components/ui/button";
 import PricingReveal from "./pricing-reveal";
 import { CheckMark, ConnectorArrow } from "./pricing-icons";
 import { FIXED_SPRINT, SUBSCRIPTION, type Plan } from "./pricing-data";
+import { PRICES, formatPrice } from "@/lib/site";
 
 /** Label for the under-CTA link. Both cards share it — one destination, one
  *  promise, so it reads as the same offer wherever you are in the section. */
@@ -54,10 +55,16 @@ const DETAILS_CTA = "see exactly what you're paying for";
 export default function Pricing({
   bookingHref,
   detailsHref,
+  headingLevel = "h2",
 }: {
   bookingHref?: string;
   detailsHref?: string;
+  /** "h1" where this section IS the page's hero (/pricing); the homepage keeps
+   *  the default h2 under the hero's h1. Styling is class-based, so the tag
+   *  change is invisible. */
+  headingLevel?: "h1" | "h2";
 }) {
+  const Heading = headingLevel;
   return (
     <section
       // NAVIGATION target for every "see plans" / "choose a plan" CTA (pills,
@@ -75,14 +82,14 @@ export default function Pricing({
       <div className="flex w-[1146px] shrink-0 flex-col items-center gap-[20px] max-lap:w-full max-md:px-6">
         {/* ── Header ─────────────────────────────────────────────────────── */}
         <div className="flex w-[628px] flex-col items-center gap-[25px] text-center text-white max-md:w-full">
-          <h2
+          <Heading
             data-pricing-head
             className="text-display font-light leading-[1.1] tracking-[-0.03em]"
           >
             <span>simple pricing, </span>
             <span className="font-instrument">pause</span>
             <span> anytime</span>
-          </h2>
+          </Heading>
           <p
             data-pricing-sub
             className="text-body leading-normal tracking-[0.02em]"
@@ -122,7 +129,7 @@ export default function Pricing({
             price={
               <p className="min-w-full">
                 <span className="text-[61px] leading-[normal] tracking-[-3.05px] max-md:text-[52px]">
-                  $5,995
+                  {formatPrice(PRICES.subscriptionMonthly)}
                 </span>
                 <span className="text-[20px] leading-[normal]"> /mo</span>
               </p>
@@ -159,7 +166,7 @@ export default function Pricing({
               <p className="text-center">
                 <span className="text-[20px] leading-[normal]">from </span>
                 <span className="text-[61px] leading-[normal] tracking-[-3.05px] max-md:text-[52px]">
-                  $10,995
+                  {formatPrice(PRICES.sprintFrom)}
                 </span>
               </p>
             }
