@@ -216,11 +216,11 @@ export default function Footer() {
               (components/sections/content/content-pages.ts), added so every
               route on the site links to them: a page reached only through the
               sitemap is one search engines treat as unimportant. Kept quieter
-              than the rows above (14px, /60) so the mock's two rows still read
+              than the rows above (14px, /80) so the mock's two rows still read
               as the footer's structure; it wraps instead of truncating. */}
           <nav
             aria-label="services and comparisons"
-            className="flex w-full flex-wrap items-start gap-x-[13px] gap-y-[4px] text-[14px] font-light text-white/60 max-md:justify-center max-md:gap-x-[16px]"
+            className="flex w-full flex-wrap items-start gap-x-[13px] gap-y-[4px] text-[14px] font-light text-white/80 max-md:justify-center max-md:gap-x-[16px]"
           >
             {CONTENT_PAGES.map(({ path, shortLabel }) => (
               <AnchorLink
