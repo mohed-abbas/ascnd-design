@@ -212,15 +212,19 @@ export default function Footer() {
             <p className="text-white">ascnd. © 2026 all rights reserved</p>
           </div>
 
-          {/* Row 3 — NOT IN THE V4 MOCK. Links to the SEO content pages
-              (components/sections/content/content-pages.ts), added so every
-              route on the site links to them: a page reached only through the
-              sitemap is one search engines treat as unimportant. Kept quieter
-              than the rows above (14px, /80) so the mock's two rows still read
-              as the footer's structure; it wraps instead of truncating. */}
+          {/* Links to the SEO content pages (components/sections/content/
+              content-pages.ts), in the markup on every route so crawlers find
+              them from the whole site, not only the sitemap. HIDDEN from
+              visitors by the founders' decision (2026-12-06): `invisible`
+              (visibility:hidden) so it renders nothing and takes no focus, and
+              `absolute` so it adds no height or gap to the centred V4 footer.
+              Known trade-off: Google's spam policies list hidden links, and
+              visibility:hidden also drops them from the accessibility tree, so
+              agents that read that tree won't see them. To show them instead,
+              remove `invisible absolute`. */}
           <nav
             aria-label="services and comparisons"
-            className="flex w-full flex-wrap items-start gap-x-[13px] gap-y-[4px] text-[14px] font-light text-white/80 max-md:justify-center max-md:gap-x-[16px]"
+            className="invisible absolute flex w-full flex-wrap items-start gap-x-[13px] gap-y-[4px] text-[14px] font-light text-white/80 max-md:justify-center max-md:gap-x-[16px]"
           >
             {CONTENT_PAGES.map(({ path, shortLabel }) => (
               <AnchorLink
