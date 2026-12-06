@@ -1,3 +1,4 @@
+import { CONTENT_PAGES } from "@/components/sections/content/content-pages";
 import { FAQS, PRICING_FAQS } from "@/components/sections/faq/faq-data";
 import {
   FIXED_SPRINT,
@@ -85,6 +86,7 @@ ${bullets(FOUNDERS.map(({ name, role }) => `${name}, ${role}`))}
 
 - [Home](${SITE_URL}/): what ${SITE_NAME} is, how it works, work samples, comparison with hiring, agencies and freelancers, FAQ
 - [Pricing](${SITE_URL}/pricing): both plans in detail, plan comparison, the first month timeline, booking, pricing FAQ
+${CONTENT_PAGES.map(({ path, label }) => `- [${label}](${SITE_URL}${path})`).join("\n")}
 - [Terms](${SITE_URL}/terms), [Privacy](${SITE_URL}/privacy), [Refunds](${SITE_URL}/refunds)
 
 ## Contact

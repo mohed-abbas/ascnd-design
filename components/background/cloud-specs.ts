@@ -418,7 +418,21 @@ export const CLOUD_SCENES: Record<string, CloudScene> = {
   "/refunds": { sky: LEGAL_SKY_CLOUDS, rock: LEGAL_ROCK_CLOUDS },
 };
 
+/**
+ * Route prefixes whose pages all render through the prose shell (ProsePage in
+ * components/sections/legal/legal-page.tsx) — the SEO content pages. They take
+ * the legal scene, whose binds ([data-legal-prose], [data-footer]) resolve on
+ * any page using that shell; matching by prefix means a new service or
+ * comparison page needs no entry here. Mirrored in static-cloud-specs.ts.
+ */
+export const PROSE_ROUTE_PREFIXES = ["/services/", "/compare/"] as const;
+
 /** The cloud scene for a route, falling back to the home scene when unmapped. */
 export function cloudSceneForPath(pathname: string): CloudScene {
-  return CLOUD_SCENES[pathname] ?? CLOUD_SCENES["/"];
+  const scene = CLOUD_SCENES[pathname];
+  if (scene) return scene;
+  if (PROSE_ROUTE_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
+    return { sky: LEGAL_SKY_CLOUDS, rock: LEGAL_ROCK_CLOUDS };
+  }
+  return CLOUD_SCENES["/"];
 }
